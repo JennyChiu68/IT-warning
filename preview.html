@@ -196,9 +196,69 @@ a { color:inherit; text-decoration:none; }
   <div id="app" class="app"></div>
   <div id="toast" class="toast" role="status" hidden></div>
 <script>const IT_WARNING_SNAPSHOT={
-  "checkedAt": "2026-11-25T05:57:28.642Z",
-  "kevVersion": "2026.11.24",
+  "checkedAt": "2026-11-30T08:33:30.983Z",
+  "kevVersion": "2026.11.27",
   "items": [
+    {
+      "id": "GHSA-5X85-G4VC-GQ53",
+      "date": "2026-11-29",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Cacti"
+      ],
+      "level": "high",
+      "badge": "Cacti",
+      "aliases": [],
+      "title": "Cacti 通报高危 SQL 注入漏洞",
+      "summary": "Cacti 项目的安全公告披露，受影响版本中的普通账户可能取得管理员权限。",
+      "impact": "涉及 Cacti 1.2.31 及更早版本；低权限账户可触发风险。",
+      "fix": "按项目公告升级到 1.2.32 或包含修复的更新版本。暂时无法升级时，停用访客访问，将管理界面限制在受信网络，并检查账户权限是否有异常变更。",
+      "sources": [
+        {
+          "name": "Cacti 项目安全公告",
+          "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53"
+        }
+      ],
+      "score": 8.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-136716",
+      "date": "2026-11-26",
+      "publishedAt": "2026-11-25T17:04:39.000Z",
+      "kev": "2026-11-27",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Drupal",
+        "Drupal Core"
+      ],
+      "level": "critical",
+      "badge": "Drupal",
+      "aliases": [],
+      "title": "Drupal 安装程序严重漏洞已遭利用",
+      "summary": "Drupal 披露安装程序存在访问绕过风险，并确认已遭利用。该问题是 11 月前一轮 Drupal 安全更新的补充。",
+      "impact": "涉及 10.6.23 之前的 Drupal 10、11.0.0 至 11.3.23 之前的版本，以及 11.4.0 至 11.4.14 之前的版本。安装程序可被远程访问且处于特定安装状态的站点存在接管风险。",
+      "fix": "按分支升级至 10.6.23、11.3.23、11.4.14 或更新安全版本，再运行 Drupal 数据库更新。限制安装程序访问，并检查站点日志和管理员账户是否存在异常。",
+      "sources": [
+        {
+          "name": "Drupal 项目安全公告",
+          "url": "https://www.drupal.org/sa-core-2026-019"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136716"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
     {
       "id": "CVE-2026-112732",
       "date": "2026-11-25",
@@ -441,6 +501,36 @@ a { color:inherit; text-decoration:none; }
       "metric": null
     },
     {
+      "id": "CVE-2026-132779",
+      "date": "2026-11-23",
+      "publishedAt": "2026-11-23T15:00:00.000Z",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Nginx"
+      ],
+      "level": "notice",
+      "badge": "Nginx",
+      "aliases": [],
+      "title": "Nginx 发布 TLS 早期数据安全更新",
+      "summary": "Nginx 修复启用 TLS 1.3 早期数据时可能造成 CPU 占用过高的漏洞。",
+      "impact": "涉及部分启用 TLS 1.3 早期数据的受影响部署。Nginx 开源版公告列出的受影响范围为 1.21.4 至 1.31.9。",
+      "fix": "开源稳定版升级至 1.30.8 或更新版本，主线版升级至 1.31.10 或更新版本。Nginx Plus 按 F5 公告核对对应版本。",
+      "sources": [
+        {
+          "name": "Nginx 官方安全公告",
+          "url": "https://nginx.org/en/security_advisories.html"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-132779"
+        }
+      ],
+      "score": 6.9,
+      "metric": "CVSS 4.0"
+    },
+    {
       "id": "CVE-2026-134815",
       "date": "2026-11-23",
       "publishedAt": "2026-11-22T21:22:14.052Z",
@@ -514,6 +604,64 @@ a { color:inherit; text-decoration:none; }
       "metric": "CVSS 4.0"
     },
     {
+      "id": "CVE-2026-120705",
+      "date": "2026-11-23",
+      "kev": "2026-11-27",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "GeoServer"
+      ],
+      "level": "high",
+      "badge": "GeoServer",
+      "aliases": [],
+      "title": "GeoServer WFS 高危漏洞已遭利用",
+      "summary": "GeoServer 的 WFS 服务存在输入校验漏洞，可能造成服务器文件泄露。CISA 于 11 月 27 日列入已知遭利用目录。",
+      "impact": "涉及 GeoServer 2.27.6 及更早版本、2.28.0–2.28.5 和 3.0.0–3.0.1。重点排查对不受信网络开放 WFS 服务的部署。",
+      "fix": "按分支升级至 GeoServer 2.27.7、2.28.6、3.0.2 或更新安全版本。公网部署应优先更新，并检查日志和存储查询有无异常。",
+      "sources": [
+        {
+          "name": "GeoServer 项目安全公告",
+          "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 8.6,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-129243",
+      "date": "2026-11-23",
+      "kev": "2026-11-27",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "GeoServer"
+      ],
+      "level": "high",
+      "badge": "GeoServer",
+      "aliases": [],
+      "title": "GeoServer 服务权限绕过漏洞已遭利用",
+      "summary": "GeoServer 服务权限校验存在高危漏洞，部分受限操作可能被未授权访问。CISA 于 11 月 27 日列入已知遭利用目录。",
+      "impact": "涉及 GeoServer 2.27.6 及更早版本、2.28.0–2.28.5 和 3.0.0–3.0.1。使用服务权限规则来管控访问的部署应优先核查。",
+      "fix": "按分支升级至 GeoServer 2.27.7、2.28.6、3.0.2 或更新安全版本。公网部署应优先更新，并检查日志和存储查询有无异常。",
+      "sources": [
+        {
+          "name": "GeoServer 项目安全公告",
+          "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 8.8,
+      "metric": "CVSS 4.0"
+    },
+    {
       "id": "OPENROUTER-NOVITA-20261122",
       "date": "2026-11-22",
       "publishedAt": "2026-11-22T10:00:00.000Z",
@@ -581,6 +729,42 @@ a { color:inherit; text-decoration:none; }
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-99362",
+      "date": "2026-11-19",
+      "publishedAt": "2026-11-19T14:22:44.299Z",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Linux",
+        "Linux 内核",
+        "NFS"
+      ],
+      "level": "critical",
+      "badge": "Linux",
+      "aliases": [],
+      "title": "Linux 内核 NFS 服务严重漏洞",
+      "summary": "Linux 内核 NFS 服务存在内存越界写入风险，可能导致远程执行代码。Debian 于 11 月 27 日公布 Debian 12 安全更新。",
+      "impact": "重点排查运行受影响 Linux 内核并启用 NFSv4.1 或更新次版本服务的主机，尤其是 NFS 服务可从不受信网络访问的部署。",
+      "fix": "按所用发行版安装已修复的内核并重启核验。Debian 12 的 linux 源码包修复版本为 6.1.192-3。暂不能升级时，限制 NFS 服务仅供可信主机访问，并停用不需要的导出。",
+      "sources": [
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-99362"
+        },
+        {
+          "name": "Debian LTS 安全公告",
+          "url": "https://lists.debian.org/debian-lts-announce/2026/11/msg00069.html"
+        },
+        {
+          "name": "Debian 安全跟踪",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-99362"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "CVE-2026-115560",
@@ -849,9 +1033,9 @@ a { color:inherit; text-decoration:none; }
       "level": "critical",
       "badge": "Nginx",
       "aliases": [],
-      "title": "Nginx HTTP/2 高危安全更新",
+      "title": "Nginx HTTP/2 内存破坏严重漏洞",
       "summary": "Nginx 发布补丁修复 HTTP/2 内存破坏问题，面向外网的实例应优先更新。",
-      "impact": "Nginx 开源版 1.9.5 至 1.31.8，实际影响以所用分支和厂商公告为准。漏洞可能导致远程代码执行。",
+      "impact": "涉及启用 HTTP/2 的受影响 Nginx 开源版或 Nginx Plus 配置。开源版受影响范围为 1.9.5 至 1.31.8，各分支以厂商公告为准。",
       "fix": "稳定版升级至 1.30.7 或更新版本，主线版升级至 1.31.9 或更新版本。Nginx Plus 用户按 F5 支持矩阵升级。",
       "sources": [
         {
@@ -1138,6 +1322,44 @@ a { color:inherit; text-decoration:none; }
       "metric": null
     },
     {
+      "id": "CVE-2026-133323",
+      "date": "2026-11-16",
+      "kev": "2026-11-25",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Mitel MiCollab"
+      ],
+      "level": "critical",
+      "badge": "Mitel",
+      "aliases": [
+        "CVE-2026-133275",
+        "CVE-2026-133303",
+        "CVE-2026-133311",
+        "CVE-2026-133324"
+      ],
+      "title": "Mitel MiCollab 会议组件多项漏洞已遭利用",
+      "summary": "Mitel 通报语音、网页及视频会议组件存在五项漏洞，其中最高评分为 CVSS 3.1 10.0。CISA 于 11 月 25 日将这五项列入已知遭利用目录。",
+      "impact": "涉及 MiCollab 10.3（10.3.0.18）及更早的受支持版本；外部可访问的会议组件应优先排查。",
+      "fix": "升级到 10.3.0.18 后安装厂商专用安全补丁，或升级到已包含修复的更新版本。暂不能升级时，限制会议组件的外部访问，并排查异常活动。",
+      "sources": [
+        {
+          "name": "Mitel 安全公告",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133323"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 10,
+      "metric": "CVSS 3.1"
+    },
+    {
       "id": "CVE-2026-123039",
       "date": "2026-11-12",
       "publishedAt": "2026-11-12T14:02:13.665Z",
@@ -1267,6 +1489,40 @@ a { color:inherit; text-decoration:none; }
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-133469",
+      "date": "2026-11-10",
+      "kev": "2026-11-25",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Xen Orchestra",
+        "Xen Orchestra Appliance"
+      ],
+      "level": "critical",
+      "badge": "Xen",
+      "aliases": [],
+      "title": "Xen Orchestra 认证绕过漏洞已遭利用",
+      "summary": "Vates 确认 Xen Orchestra 的认证绕过漏洞已遭利用。CISA 于 11 月 25 日列入已知遭利用目录。",
+      "impact": "涉及低于 6.9.2 的稳定通道及低于 6.10.1 的最新通道，也涉及运行受影响版本的 Xen Orchestra Appliance。",
+      "fix": "按通道升级到 6.9.2、6.10.1 或更新的安全版本。将管理界面放在专用管理网络。发现入侵迹象时，按厂商指南排查并轮换相关凭据。",
+      "sources": [
+        {
+          "name": "Vates 安全公告",
+          "url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-133469"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "KB5132061",
@@ -1512,6 +1768,40 @@ a { color:inherit; text-decoration:none; }
       "metric": null
     },
     {
+      "id": "CVE-2026-103406",
+      "date": "2026-10-29",
+      "publishedAt": "2026-10-28T16:00:00.000Z",
+      "kev": "2026-11-25",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Juniper Session Smart Conductor"
+      ],
+      "level": "critical",
+      "badge": "Juniper",
+      "aliases": [],
+      "title": "Juniper Session Smart Conductor 严重漏洞已遭利用",
+      "summary": "Juniper Session Smart Conductor 存在远程执行命令风险。CISA 于 11 月 25 日将该漏洞列入已知遭利用目录。",
+      "impact": "涉及 Session Smart Conductor 7.0.5 之前、7.1.0 至 7.1.7 之前及 7.2.0 至 7.2.3 之前的版本。",
+      "fix": "按分支升级至 7.0.5、7.1.7、7.2.3 或更新安全版本，将管理接口限制在受信网络，并检查异常管理活动。",
+      "sources": [
+        {
+          "name": "Juniper 安全公告",
+          "url": "https://supportportal.juniper.net/JSA112183"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-103406"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
       "id": "CVE-2026-76466",
       "date": "2026-10-22",
       "publishedAt": "2026-10-21T16:14:19.225Z",
@@ -1688,6 +1978,39 @@ a { color:inherit; text-decoration:none; }
       "metric": "CVSS 3.1"
     },
     {
+      "id": "CVE-2025-41450",
+      "date": "2025-03-24",
+      "kev": "2026-11-25",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Danfoss AK-SM 800A"
+      ],
+      "level": "high",
+      "badge": "Danfoss",
+      "aliases": [],
+      "title": "Danfoss 冷链控制器认证漏洞已遭利用",
+      "summary": "Danfoss AK-SM 8xxA 系列设备存在认证风险。CISA 于 11 月 25 日将该漏洞列入已知遭利用目录。",
+      "impact": "涉及运行低于 4.2 版本固件的 Danfoss AK-SM 8xxA 系列管理设备。",
+      "fix": "请运营维护人员按厂商说明安装受支持的最新固件，确保含有 4.2 及后续安全修复，同时将设备管理接口限制在受信网络。",
+      "sources": [
+        {
+          "name": "Danfoss 安全公告",
+          "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01/"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2025-41450"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 8.2,
+      "metric": "CVSS 3.1"
+    },
+    {
       "id": "CVE-2024-10441",
       "date": "2025-03-19",
       "publishedAt": "2025-03-19T02:09:56.387Z",
@@ -1724,6 +2047,41 @@ a { color:inherit; text-decoration:none; }
         }
       ],
       "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2023-25915",
+      "date": "2023-08-21",
+      "kev": "2026-11-25",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Danfoss AK-SM 800A"
+      ],
+      "level": "critical",
+      "badge": "Danfoss",
+      "aliases": [
+        "CVE-2023-25914"
+      ],
+      "title": "Danfoss 冷链控制器两项旧漏洞已遭利用",
+      "summary": "Danfoss AK-SM 800A 存在远程命令执行和文件访问风险。CISA 于 11 月 25 日将公告中的这两项漏洞列入已知遭利用目录。",
+      "impact": "涉及运行低于 3.3 版本固件的 Danfoss AK-SM 800A 系列设备。",
+      "fix": "请运营维护人员按厂商说明更新到受支持的最新固件，确保含有 3.3 及后续安全修复，同时将设备管理接口限制在受信网络。",
+      "sources": [
+        {
+          "name": "Danfoss 安全公告",
+          "url": "https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2023-25915"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.9,
       "metric": "CVSS 3.1"
     }
   ]

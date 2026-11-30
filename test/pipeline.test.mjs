@@ -26,7 +26,7 @@ const emptyCoverage = { status:{}, signals:[] };
 
 function catalog() {
   return {
-    dateReleased:'2026-11-24T05:00:00Z', catalogVersion:'2026.11.24',
+    dateReleased:snapshot.checkedAt, catalogVersion:snapshot.kevVersion,
     vulnerabilities: snapshot.items.filter(item => item.kev).map(item => ({
       cveID:kevCve(item), dateAdded:item.kev, notes:''
     }))
@@ -97,7 +97,9 @@ test('severity distribution and pagination use the same grades and keep every al
   const homeRuntime = alertCatalog.display(snapshot, { tab: 'home', category: 'runtime' });
   assert.equal(homeRuntime.count, snapshot.items.filter(item => item.category === 'runtime').length);
   assert.ok(homeRuntime.pageItems.every(item => item.category === 'runtime'));
-  const personalized = alertCatalog.display(snapshot, { tab: 'home', following: ['PHP'] }).home;
+  const php = snapshot.items.find(item => item.products.includes('PHP') && item.level === 'critical');
+  const personalized = alertCatalog.display({ ...snapshot, checkedAt: php.date + 'T12:00:00Z' },
+    { tab: 'home', following: ['PHP'] }).home;
   assert.ok(personalized.featureFollowed);
   assert.ok(personalized.feature.products.includes('PHP'));
 
