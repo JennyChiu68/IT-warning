@@ -1,7 +1,371 @@
 {
-  "checkedAt": "2026-11-30T08:33:30.983Z",
-  "kevVersion": "2026.11.27",
+  "checkedAt": "2026-12-07T06:04:37.622Z",
+  "kevVersion": "2026.12.04",
   "items": [
+    {
+      "id": "KUBIO-2026-12-06",
+      "date": "2026-12-06",
+      "kev": null,
+      "category": "incident",
+      "kind": "incident",
+      "products": [
+        "WordPress",
+        "Kubio AI Page Builder",
+        "ExtendThemes",
+        "Colibri Page Builder"
+      ],
+      "level": "high",
+      "badge": "Kubio",
+      "aliases": [],
+      "title": "WordPress 插件 Kubio 供应链安全事件",
+      "summary": "Wordfence 确认 Kubio 的远程通知被用于攻击。WordPress.org 已暂停提供 Kubio 和同一供应商另外七款插件的下载。",
+      "impact": "已确认利用涉及 Kubio 2.9.5。2.9.5 及较早版本和公告所列同供应商插件均需排查。现有证据仅确认 Kubio 被用于本次攻击。",
+      "fix": "在获取可信修复前暂停受影响插件。核查 WordPress 管理员账户及近期新增的插件和文件。Kubio 目录已列出 2.9.5.1 的修复说明，开放下载后从官方渠道更新。",
+      "sources": [
+        {
+          "name": "WordPress.org 插件公告",
+          "url": "https://wordpress.org/plugins/kubio/"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-142640",
+      "date": "2026-12-05",
+      "publishedAt": "2026-12-04T21:13:01.000Z",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "WordPress",
+        "FireBox"
+      ],
+      "level": "critical",
+      "badge": "FireBox",
+      "aliases": [],
+      "title": "WordPress 插件 FireBox 严重权限漏洞",
+      "summary": "FireBox 插件存在权限校验缺陷，可能导致现有的站点管理员账户被接管。",
+      "impact": "影响 FireBox 3.1.17 及更早版本。启用了 WordPress 核心搜索区块的站点尤其需要优先处理。",
+      "fix": "升级至 3.1.18 或更新安全版本。暂不能升级时停用受影响插件，并核查管理员账户与近期权限变更。",
+      "sources": [
+        {
+          "name": "Patchstack 安全通告",
+          "url": "https://patchstack.com/database/wordpress/plugin/firebox/vulnerability/wordpress-firebox-woocommerce-popup-builder-exit-intent-popup-email-optin-cart-abandonment-plugin-3-1-17-unauthenticated-privilege-escalation-vulnerability"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "OPENEMR-2026-12-04",
+      "date": "2026-12-04",
+      "kev": null,
+      "category": "incident",
+      "kind": "incident",
+      "products": [
+        "OpenEMR"
+      ],
+      "level": "high",
+      "badge": "OpenEMR",
+      "aliases": [
+        "CVE-2026-124469",
+        "CVE-2026-124450",
+        "CVE-2026-124490",
+        "CVE-2026-124446",
+        "CVE-2026-24849",
+        "CVE-2026-126443",
+        "CVE-2026-32238",
+        "CVE-2026-124488"
+      ],
+      "title": "OpenEMR 多项旧漏洞出现集中利用活动",
+      "summary": "VulnCheck 于 12 月 4 日披露利用观测，涉及采集到的八项 OpenEMR 漏洞。风险包括未授权访问、数据泄露以及服务器被控制。",
+      "impact": "涉及运行受影响 OpenEMR 版本的公开部署。多个问题在 8.3.0 前的版本存在，部分问题的修复版本为 8.5.0。",
+      "fix": "升级到 8.5.0 或更新的受支持安全版本，检查系统与应用日志、公开接口和异常文件。按组织既有流程处置可能的数据暴露。",
+      "sources": [
+        {
+          "name": "OpenEMR 项目发布",
+          "url": "https://www.open-emr.org/releases/"
+        },
+        {
+          "name": "OpenEMR 项目安全公告",
+          "url": "https://github.com/openemr/openemr/security/advisories/GHSA-79g8-hm7q-xrh4"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-141056",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T15:39:44.000Z",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "WordPress",
+        "Quiz And Survey Master"
+      ],
+      "level": "critical",
+      "badge": "QSM",
+      "aliases": [],
+      "title": "WordPress 问卷插件 QSM 严重漏洞",
+      "summary": "Quiz And Survey Master 插件处理外部数据时存在 PHP 对象注入风险。",
+      "impact": "涉及安装 Quiz And Survey Master 11.3.3 之前版本的 WordPress 站点。",
+      "fix": "升级到 Quiz And Survey Master 11.3.3 或更新安全版本。暂不能升级时停用受影响插件。",
+      "sources": [
+        {
+          "name": "Patchstack 安全通告",
+          "url": "https://patchstack.com/database/wordpress/plugin/quiz-master-next/vulnerability/wordpress-quiz-and-survey-master-plugin-11-3-3-php-object-injection-vulnerability"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-87887",
+      "date": "2026-12-03",
+      "publishedAt": "2026-12-03T14:18:45.408Z",
+      "kev": "2026-12-03",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Acronis Backup",
+        "cPanel & WHM",
+        "Plesk"
+      ],
+      "level": "high",
+      "badge": "Acronis",
+      "aliases": [],
+      "title": "Acronis Backup 扩展高危漏洞已遭利用",
+      "summary": "Acronis Backup 的托管面板插件与扩展存在授权问题，可能泄露敏感信息。CISA 于 12 月 3 日将其列入已知遭利用目录。",
+      "impact": "涉及 Linux 上 cPanel & WHM 插件中早于 1.9.3.1031 的构建及 1.9.4 系列至 1.9.4.1022，也涉及 Plesk 扩展 1.8.12.659 之前的构建。",
+      "fix": "cPanel & WHM 部署按厂商指引使用已修复的 1.9.3.1031 构建，受影响的 1.9.4 需按公告回退至已修复分支。Plesk 扩展更新到 1.8.12.659 或更新安全版本。",
+      "sources": [
+        {
+          "name": "Acronis 官方安全公告",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-87887"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 7.5,
+      "metric": "CVSS 3.0"
+    },
+    {
+      "id": "CVE-2026-80325",
+      "date": "2026-12-02",
+      "publishedAt": "2026-12-01T17:00:00.000Z",
+      "kev": "2026-12-04",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Ping Identity PingIDM",
+        "PingIDM"
+      ],
+      "level": "critical",
+      "badge": "PingIDM",
+      "aliases": [
+        "CVE-2026-80326"
+      ],
+      "title": "PingIDM 两项严重权限漏洞已遭利用",
+      "summary": "PingIDM 的策略和托管对象模块存在权限漏洞，低权限账户可能取得超出预期的权限。两项漏洞均于 12 月 4 日列入 CISA 已知遭利用目录。",
+      "impact": "涉及 PingIDM 8.1.0–8.1.1、8.0.0–8.0.2、7.5.0–7.5.3 与厂商公告所列较早分支。两项漏洞的具体影响范围有差异。",
+      "fix": "按厂商说明升级到适用分支的安全版本，如 8.1.2、8.0.3 或 7.5.4，并完成公告要求的配置调整。对早期分支和可从外部访问的部署优先排查。",
+      "sources": [
+        {
+          "name": "Ping Identity 官方安全公告",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-80325"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-80326"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 4.0"
+    },
+    {
+      "id": "MISA-2026-0015",
+      "date": "2026-12-02",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Mitel MiCollab",
+        "Mitel MiVoice Business SVI"
+      ],
+      "level": "critical",
+      "badge": "Mitel",
+      "aliases": [],
+      "title": "Mitel MiCollab 与 MiVoice SVI 新漏洞已遭利用",
+      "summary": "Mitel 12 月 2 日发布独立安全公告，确认 MiCollab 和 MiVoice Business SVI 的漏洞正在被利用，并提供临时加固措施。",
+      "impact": "涉及 MiCollab 10.3（10.3.0.18）及更早受支持版本，以及 MiVoice Business SVI R2.1.0.9-2 及更早受支持版本。",
+      "fix": "按 Mitel 知识库 KB000129466 选择适用的加固措施，优先限制受影响服务的外部访问。加固可能影响部分功能，应按部署情况安排。厂商安全补丁仍在开发。",
+      "sources": [
+        {
+          "name": "Mitel 官方安全公告",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CHROME-EXT-2026-12-01",
+      "date": "2026-12-01",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Chrome",
+        "Chrome Extended Stable",
+        "Windows",
+        "macOS"
+      ],
+      "level": "critical",
+      "badge": "Chrome",
+      "aliases": [
+        "CVE-2026-121229",
+        "CVE-2026-141687",
+        "CVE-2026-141690",
+        "CVE-2026-141711",
+        "CVE-2026-141722",
+        "CVE-2026-141728",
+        "CVE-2026-141751",
+        "CVE-2026-141764",
+        "CVE-2026-141839",
+        "CVE-2026-141840",
+        "CVE-2026-141847",
+        "CVE-2026-141857",
+        "CVE-2026-141877",
+        "CVE-2026-141896",
+        "CVE-2026-141903"
+      ],
+      "title": "Chrome 扩展稳定版修复多项严重漏洞",
+      "summary": "Google 为企业扩展稳定版发布 156.0.8078.129，公告列出 151 项安全修复，其中 15 项标记为严重。",
+      "impact": "适用于使用 Chrome 扩展稳定版的 Windows 和 macOS 设备。常规稳定版及移动端有各自的发布渠道。",
+      "fix": "企业管理员按扩展稳定通道推送 156.0.8078.129 或更新安全版本。用户安装更新后重启浏览器并确认版本。",
+      "sources": [
+        {
+          "name": "Google Chrome 官方发布",
+          "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop.html?hl=de"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CHROME-STABLE-2026-12-01",
+      "date": "2026-12-01",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Chrome",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "level": "high",
+      "badge": "Chrome",
+      "aliases": [
+        "CVE-2026-141866",
+        "CVE-2026-141705"
+      ],
+      "title": "Chrome 稳定版修复多项高危漏洞",
+      "summary": "Google 发布 Chrome 158 稳定通道安全更新，包含 V8 等组件的高危修复，桌面和 Android 分批推送。",
+      "impact": "涉及 Chrome 稳定版的 Windows、macOS、Linux 和 Android 安装。",
+      "fix": "Windows 与 macOS 更新到 158.0.8127.107 或 .108，Linux 与 Android 更新到 158.0.8127.107，或安装相应通道的更新安全版本。更新后重启浏览器。",
+      "sources": [
+        {
+          "name": "Google Chrome 官方发布",
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html?hl=ru"
+        },
+        {
+          "name": "Google Chrome 官方发布",
+          "url": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update.html?hl=nl"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-125615",
+      "date": "2026-12-01",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Movable Type"
+      ],
+      "level": "critical",
+      "badge": "Movable Type",
+      "aliases": [],
+      "title": "Movable Type 安装组件严重漏洞",
+      "summary": "Six Apart 披露 Movable Type 安装组件存在远程执行命令风险，并发布安全更新。JPCERT/CC 已发布处置提醒。",
+      "impact": "涉及 3.3 起的未修复自建版本，包括已停止支持的版本。暴露安装组件的站点应优先核查，厂商托管云已在 12 月 1 日更新。",
+      "fix": "按产品分支升级至 9.3.2、9.0.12、8.8.8 或更新安全版本。按厂商指引停用不再需要的安装程序，并检查系统日志。",
+      "sources": [
+        {
+          "name": "Six Apart 官方版本公告",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+        },
+        {
+          "name": "JPCERT/CC 安全警报",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 4.0"
+    },
+    {
+      "id": "CVE-2026-139281",
+      "date": "2026-11-30",
+      "publishedAt": "2026-11-30T13:33:18.180Z",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Linux",
+        "Linux 内核",
+        "Netfilter"
+      ],
+      "level": "critical",
+      "badge": "Linux",
+      "aliases": [],
+      "title": "Linux Netfilter IPv6 防火墙绕过严重漏洞",
+      "summary": "Linux 内核的 IPv6 连接跟踪可能出现错误的流量判定，导致依赖连接跟踪的防火墙规则被绕过。",
+      "impact": "重点核查启用了 IPv6 并使用 Netfilter 连接跟踪的网关、宿主机和服务器。发行版可能已回移补丁，版本状态以发行版公告为准。",
+      "fix": "安装所用发行版提供的安全内核并重启。自维护上游内核时，按分支核对 5.10.275、5.15.226、6.1.193、6.6.163、6.12.119、6.18.65、7.3.6 或更新安全版本。",
+      "sources": [
+        {
+          "name": "Red Hat 安全公告",
+          "url": "https://access.redhat.com/security/cve/cve-2026-139281"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-139281"
+        }
+      ],
+      "score": 9.1,
+      "metric": "CVSS 3.1"
+    },
     {
       "id": "GHSA-5X85-G4VC-GQ53",
       "date": "2026-11-29",
@@ -17,11 +381,15 @@
       "title": "Cacti 通报高危 SQL 注入漏洞",
       "summary": "Cacti 项目的安全公告披露，受影响版本中的普通账户可能取得管理员权限。",
       "impact": "涉及 Cacti 1.2.31 及更早版本；低权限账户可触发风险。",
-      "fix": "按项目公告升级到 1.2.32 或包含修复的更新版本。暂时无法升级时，停用访客访问，将管理界面限制在受信网络，并检查账户权限是否有异常变更。",
+      "fix": "项目已在维护分支提供补丁。现有 1.2.31 部署可按项目公告安排维护窗口并安装对应补丁，待包含修复的正式版本发布后升级。暂不能修补时，停用访客访问并将管理界面限制在受信网络。",
       "sources": [
         {
           "name": "Cacti 项目安全公告",
           "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53"
+        },
+        {
+          "name": "Cacti 正式版本发布",
+          "url": "https://github.com/Cacti/cacti/releases"
         }
       ],
       "score": 8.8,
@@ -334,6 +702,37 @@
       "metric": "CVSS 4.0"
     },
     {
+      "id": "CVE-2026-125812",
+      "date": "2026-11-23",
+      "publishedAt": "2026-11-23T11:36:48.000Z",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "WP Rocket",
+        "WordPress"
+      ],
+      "level": "critical",
+      "badge": "WP Rocket",
+      "aliases": [],
+      "title": "WordPress 插件 WP Rocket 严重漏洞出现利用活动",
+      "summary": "WP Rocket 的部分功能存在远程代码执行风险，Patchstack 已在真实站点防护流量中观测到利用尝试。",
+      "impact": "涉及 WP Rocket 3.15 至 3.24.1 且启用了 CSS 背景图延迟加载或本地托管 Google Fonts 的站点。",
+      "fix": "升级到 3.24.2 或更新安全版本。暂不能升级时停用上述两项功能，按厂商说明处置，并检查文件和站点账户是否有异常。",
+      "sources": [
+        {
+          "name": "WP Rocket 官方安全公告",
+          "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125812"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
       "id": "CVE-2026-134815",
       "date": "2026-11-23",
       "publishedAt": "2026-11-22T21:22:14.052Z",
@@ -494,6 +893,44 @@
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-139934",
+      "date": "2026-11-20",
+      "publishedAt": "2026-11-20T15:25:55.000Z",
+      "kev": "2026-12-04",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Azure API Management"
+      ],
+      "level": "critical",
+      "badge": "Azure",
+      "aliases": [],
+      "title": "Azure API Management 严重漏洞已遭利用",
+      "summary": "Azure API Management 经典层的授权漏洞可能导致凭据泄露。微软已修复平台问题。CISA 于 12 月 4 日将该漏洞列入已知遭利用目录。",
+      "impact": "主要涉及收到微软安全通知的 Azure API Management 经典层实例。应核对其中存储或引用的密钥和凭据，包括与实例关联的 Key Vault 密钥。",
+      "fix": "在 Azure 服务运行状况中核对受影响资源。按微软指引重新签发或轮换受影响的凭据，更新依赖方后撤销旧凭据，同时排查相关服务的异常访问。",
+      "sources": [
+        {
+          "name": "挪威国家安全局初始通报",
+          "url": "https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management"
+        },
+        {
+          "name": "微软安全更新指南",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+        },
+        {
+          "name": "微软凭据轮换指引",
+          "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "CVE-2026-132825",
@@ -1050,6 +1487,40 @@
       "metric": "CVSS 3.1"
     },
     {
+      "id": "CVE-2026-125160",
+      "date": "2026-11-17",
+      "publishedAt": "2026-11-17T10:00:00.000Z",
+      "kev": "2026-11-30",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "TYPO3 CMS"
+      ],
+      "level": "notice",
+      "badge": "TYPO3",
+      "aliases": [],
+      "title": "TYPO3 表单组件信息泄露漏洞已遭利用",
+      "summary": "TYPO3 表单框架可能在错误信息中暴露上传文件的路径。项目已确认遭利用，CISA 于 11 月 30 日列入已知遭利用目录。",
+      "impact": "重点核查使用 TYPO3 表单框架处理文件上传的站点。公告列出的受影响分支覆盖 10 至 14。",
+      "fix": "按分支升级至 10.4.63 ELTS、11.5.57 ELTS、12.4.52 ELTS、13.4.40 LTS、14.3.12 LTS 或更新安全版本，核查公开的上传文件是否含敏感信息。",
+      "sources": [
+        {
+          "name": "TYPO3 官方安全公告",
+          "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125160"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 6.3,
+      "metric": "CVSS 4.0"
+    },
+    {
       "id": "OPTI-2026-11-16",
       "date": "2026-11-17",
       "publishedAt": "2026-11-17T01:02:57.699Z",
@@ -1433,6 +1904,38 @@
       "metric": null
     },
     {
+      "id": "CVE-2026-125350",
+      "date": "2026-11-09",
+      "kev": "2026-11-10",
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Chrome",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "level": "high",
+      "badge": "Chrome",
+      "aliases": [],
+      "title": "Chrome XML 处理高危漏洞已遭利用",
+      "summary": "Google 确认 Chrome 的 XML 处理漏洞已在野利用。此条为补录，CISA 的原收录日期为 11 月 10 日。",
+      "impact": "涉及未安装相应修复的 Chrome 桌面稳定版。其他 Chromium 浏览器需分别核对厂商公告。",
+      "fix": "安装浏览器当前支持通道的最新安全版本并重启。这项修复随桌面稳定版 157.0.8103.50（Linux）及 157.0.8103.50 或 .51（Windows、macOS）推送。",
+      "sources": [
+        {
+          "name": "Google Chrome 官方发布",
+          "url": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
       "id": "CVE-2026-114713",
       "date": "2026-11-08",
       "publishedAt": "2026-11-08T02:31:48.387Z",
@@ -1605,6 +2108,39 @@
       "metric": "CVSS 3.1"
     },
     {
+      "id": "CVE-2026-119977",
+      "date": "2026-10-28",
+      "kev": "2026-11-03",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "WordPress"
+      ],
+      "level": "high",
+      "badge": "WordPress",
+      "aliases": [],
+      "title": "WordPress 核心升级流程漏洞已遭利用",
+      "summary": "WordPress 核心在全量包升级期间存在短暂的远程代码执行风险。此条为补录，CISA 原收录日期为 11 月 3 日。",
+      "impact": "影响 WordPress 4.7 至 7.1.3 中未安装对应分支补丁的版本，风险集中于全量包更新期间。",
+      "fix": "使用 WordPress 官方渠道安装所在分支的最新安全版本，主版本 7.1 至少更新到 7.1.4。核查升级期间的日志和异常文件。",
+      "sources": [
+        {
+          "name": "WordPress 项目安全更新",
+          "url": "https://wordpress.org/news/2026/10/wordpress-7-1-4/"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-119977"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 8.1,
+      "metric": "CVSS 3.1"
+    },
+    {
       "id": "CVE-2026-76466",
       "date": "2026-10-22",
       "publishedAt": "2026-10-21T16:14:19.225Z",
@@ -1707,6 +2243,71 @@
       ],
       "score": 9.8,
       "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-58073",
+      "date": "2026-08-04",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Veeam Service Provider Console"
+      ],
+      "level": "critical",
+      "badge": "Veeam",
+      "aliases": [
+        "CVE-2026-58072"
+      ],
+      "title": "Veeam 服务商控制台两项严重漏洞出现利用报告",
+      "summary": "Veeam 8 月披露两项严重漏洞。加拿大网络安全中心 12 月 2 日更新风险提示，称公开报告显示这两项漏洞正在遭到利用。",
+      "impact": "影响 Veeam Service Provider Console 9.2.1.33875 及更早的受影响版本，可能导致代理凭据暴露或管理服务器被控制。",
+      "fix": "升级至 9.3.0.35057 或更新受支持的安全构建。排查异常的代理注册和管理活动，发现风险时按厂商指引处置受影响的凭据。",
+      "sources": [
+        {
+          "name": "Veeam 官方安全公告",
+          "url": "https://www.veeam.com/kb4893"
+        },
+        {
+          "name": "加拿大网络安全中心风险提示",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        }
+      ],
+      "score": 9.5,
+      "metric": "CVSS 4.0"
+    },
+    {
+      "id": "CVE-2026-61500",
+      "date": "2026-07-13",
+      "kev": "2026-11-30",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Rejetto HTTP File Server",
+        "Rejetto HFS"
+      ],
+      "level": "critical",
+      "badge": "HFS",
+      "aliases": [],
+      "title": "Rejetto HFS 文件服务严重漏洞已遭利用",
+      "summary": "Rejetto HFS 会话签名存在缺陷，可能导致管理员会话被冒用。CISA 于 11 月 30 日将该漏洞列入已知遭利用目录。",
+      "impact": "涉及 Rejetto HFS 3.0.0 至 3.2.0，优先核查向公网开放的文件服务。",
+      "fix": "升级至 3.2.1 或更新安全版本，检查管理员会话及异常配置。暂不能升级时，将服务限制在受信网络。",
+      "sources": [
+        {
+          "name": "HFS 项目修复发布",
+          "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-61500"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 4.0"
     },
     {
       "id": "CVE-2026-40217",
