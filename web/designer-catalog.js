@@ -340,6 +340,9 @@
         (category === 'all' || item.category === category || (category === 'system' && item.products.includes('macOS')));
     });
     const severityCounts = all.length ? severityOverview(scope) : [];
+    const defaultOverview = category === 'all' && dateRange.start === defaultDateRange.start && dateRange.end === defaultDateRange.end;
+    const chartLevels = scope.length ? severityCounts.filter(level =>
+      level.count > 0 || (defaultOverview && alwaysShownLevels.has(level.id))) : [];
     const selectableLevels = (severityCounts.length ? severityCounts : levels)
       .filter(level => level.count > 0 || alwaysShownLevels.has(level.id));
     const selectedLevel = selectableLevels.find(level => level.id === state.severity);
@@ -365,7 +368,7 @@
     return {
       pageItems, timeline:searching ? [] : timelineDays(pageItems,timelinePage.nextItem), count:items.length, queryActive:Boolean(query), activeDateRange:dateRange,
       updateLabel: updateTime ? updateTime.slice(0, 4) + '年' + updateTime.slice(5, 7) + '月' + updateTime.slice(8, 10) + '日 ' + updateTime.slice(11, 16) : '',
-      severityChart: severityBubbleChart(severityCounts.filter(level => level.count > 0), category, pageWidth, previousChart),
+      severityChart: severityBubbleChart(chartLevels, category, pageWidth, previousChart),
       timelinePage:timelinePage?.page ?? 1,
       timelinePageCount:timelinePage?.pageCount ?? 1,
       timelineHeight:panelHeight ?? 0,
