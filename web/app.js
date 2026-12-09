@@ -97,14 +97,15 @@ function header(view) {
 
 function homePage(view) {
   const { feature, featureFollowed } = view.home;
-  const label = `<span id="highest-risk" class="lead-label">${icon('tdesign-warning','lead-warning','svg')}<span>近日最严重漏洞</span></span>`;
+  const leadLabel = state.category === 'incident' ? '重点安全事件' : state.dateRange ? '区间重点预警' : '近日最严重漏洞';
+  const label = `<span id="highest-risk" class="lead-label">${icon('tdesign-warning','lead-warning','svg')}<span>${leadLabel}</span></span>`;
   return `<section class="home-section dashboard-card" aria-labelledby="highest-risk">
       ${feature ? `<button class="lead-alert" data-action="detail" data-value="${esc(feature.id)}">
         <span class="lead-status-row">${label}<time class="lead-date" datetime="${esc(feature.publishedAt || feature.date)}">${esc(feature.dateLabel)}</time></span>
         <span class="lead-title">${brandLogo(feature.brandLogo)}<span class="lead-title-text">${esc(feature.title)}</span></span>
         ${feature.kev || featureFollowed ? `<span class="lead-meta">${tags(feature, { hideSeverity:true })}${featureFollowed ? '<span class="relevance">你关注的产品</span>' : ''}</span>` : ''}
         <span class="lead-fix">${esc(feature.fix)}</span>
-      </button>` : `${label}<p class="empty">${feed.checkedAt ? '近期暂无已收录的预警' : '正在获取预警…'}</p>`}
+      </button>` : `${label}<p class="empty">${feed.checkedAt ? '当前范围暂无重点预警' : '正在获取预警…'}</p>`}
     </section>
     ${alertsSection(view)}`;
 }
@@ -135,7 +136,8 @@ function overview(view) {
       role="group" aria-label="严重程度气泡图，${esc(view.severityDescription)}">
       ${view.severityChart.bubbles.map((level,index) => `<button class="severity-bubble severity-${level.id} ${level.compact ? 'compact' : ''}"
         style="left:${level.x}px;top:${level.y}px;width:${level.size}px;height:${level.size}px"
-        data-action="severity-hint" data-bubble-index="${index}" aria-label="${level.hint}">
+        data-action="severity-bubble" data-value="${level.id}" data-bubble-index="${index}" aria-label="${level.hint}"
+        aria-pressed="${view.activeSeverity === level.id}" aria-controls="timeline-results">
         <span class="bubble-name">${level.name}</span>
         <strong class="bubble-count">${level.count}</strong>
       </button>`).join('')}
@@ -165,12 +167,15 @@ function timeline(days, empty) {
 
 function rows(items, empty) {
   if (!items.length) return '<p class="empty">' + esc(empty) + '</p>';
-  return `<div class="stack">${items.map(item => `<button class="row" data-action="detail" data-value="${esc(item.matchedId || item.id)}">
+  return `<div class="stack">${items.map(item => {
+    const identifier = item.matchedId || item.identifiers[0];
+    return `<button class="row" data-action="detail" data-value="${esc(item.matchedId || item.id)}">
     <span class="product-symbol">${icon(item.productIcon,'product-icon')}</span>
     <span class="row-main"><span class="row-label">${esc(item.title)}</span>
-      <span class="meta">${tags(item)} <time class="row-date" datetime="${esc(item.publishedAt || item.date)}" title="${esc(item.dateTitle)}">${esc(item.dateLabel)}</time>${item.matchedId ? `<span class="matched-id">${esc(item.matchedId)}</span>` : ''}</span>
+      <span class="meta">${tags(item)} <time class="row-date" datetime="${esc(item.publishedAt || item.date)}" title="${esc(item.dateTitle)}">${esc(item.dateLabel)}</time>${identifier ? `<span class="matched-id">${esc(identifier)}</span>` : ''}</span>
     </span>${icon('arrow','row-arrow')}
-  </button>`).join('')}</div>`;
+  </button>`;
+  }).join('')}</div>`;
 }
 
 function timelineOptions() {
@@ -224,7 +229,7 @@ function alertsSection(view) {
           <h2 id="timeline-title" class="heading" tabindex="-1">漏洞事件时间轴</h2>
         </div>
         ${filterTabs(view.severityFilters,view.activeSeverity,'severity','按严重程度筛选')}
-        <div class="feed-results timeline-scroll">${timeline(view.timeline, feed.checkedAt ? '当前条件下暂无预警' : '正在获取预警…')}</div>
+        <div class="feed-results timeline-scroll" id="timeline-results">${timeline(view.timeline, feed.checkedAt ? '当前条件下暂无预警' : '正在获取预警…')}</div>
         ${pageCount > 1 ? timelinePager(page,pageCount) : ''}
       </section>
     </div>
@@ -282,6 +287,8 @@ function results(view) {
 function detail(view) {
   const item = view.detail;
   if (!item) return `<header class="detail-head"><h1 class="detail-title">预警详情</h1></header><main class="main"><p class="empty">这条预警暂不可查看</p></main>`;
+  const primaryId = item.identifiers.includes(state.id) ? state.id : item.identifiers[0];
+  const relatedIds = item.identifiers.filter(id => id !== primaryId);
   const row = (label, iconName, content, { centerLabel = false } = {}) => `<tr class="detail-row">
     <th class="detail-label${centerLabel ? ' detail-label-centered' : ''}" scope="row"><span class="detail-label-text">${icon(iconName,'detail-row-icon','svg')}${label}</span></th>
     <td class="detail-content">${content}</td>
@@ -293,15 +300,15 @@ function detail(view) {
   <main class="main detail-main">
     <div class="dashboard-card detail-card">
       <table class="detail-table" aria-label="影响范围与漏洞信息"><tbody>
-        ${row('严重程度','detail-severity',tags(item))}
+        ${row(item.identifiers.length > 1 ? '公告等级' : '严重程度','detail-severity',tags(item))}
         ${row('公布时间','detail-date',`<time datetime="${esc(item.timeLabel ? item.publishedAt : item.dateKey)}">${esc(item.dateLabel)}${item.timeLabel ? '（北京时间）' : ''}</time>`)}
         ${item.kev ? row('KEV 收录','detail-date',`<time datetime="${esc(item.kev)}">${esc(item.kev)}</time>`) : ''}
         ${row('影响范围','detail-impact',esc(item.impact),{ centerLabel:true })}
-        ${row('漏洞编号','detail-id',`
-          <span class="detail-id">${esc(state.id)}</span>
-          ${item.relatedIds.length ? `<ul class="related-id-list">${item.relatedIds.map(id => `<li class="related-id-row"><span class="detail-id">${esc(id)}</span><span class="related-id-tag">相关编号</span></li>`).join('')}</ul>` : ''}`,{ centerLabel:true })}
-        ${row('CVSS 评分','detail-score',item.score != null
-          ? `<b class="score">${esc(item.score)}</b> / 10 ${item.metric && item.metric !== 'CVSS' ? `<span class="detail-metric">${esc(item.metric)}</span>` : ''}`
+        ${primaryId ? row(item.identifiers.length > 1 ? '涉及编号' : '漏洞编号','detail-id',`
+          <span class="detail-id">${esc(primaryId)}</span>
+          ${relatedIds.length ? `<ul class="related-id-list">${relatedIds.map(id => `<li class="related-id-row"><span class="detail-id">${esc(id)}</span><span class="related-id-tag">相关编号</span></li>`).join('')}</ul>` : ''}`,{ centerLabel:true }) : ''}
+        ${row(item.scoreLabel,'detail-score',item.score != null
+          ? `<b class="score">${esc(item.score)}</b> / 10 ${item.metric && item.metric !== 'CVSS' ? `<span class="detail-metric">${esc(item.metric)}</span>` : ''}${item.identifiers.length > 1 && item.identifiers[0] === item.id ? `<span class="detail-metric">${esc(item.id)}</span>` : ''}`
           : '未提供')}
         ${row('修复建议','detail-repair',esc(item.fix),{ centerLabel:true })}
       </tbody></table>
@@ -614,8 +621,12 @@ app.addEventListener('click', async event => {
     });
     return;
   }
-  if (action === 'severity-hint') {
-    showSeverityHint(button);
+  if (action === 'severity-bubble') {
+    Object.assign(state,{ severity:state.severity === value ? 'all' : value, timelinePage:1 });
+    render();
+    const bubble = app.querySelector(`[data-action="severity-bubble"][data-value="${CSS.escape(value)}"]`);
+    bubble.focus({ preventScroll:true });
+    showSeverityHint(bubble);
     return;
   }
   if (action === 'back') {

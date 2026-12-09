@@ -13,7 +13,7 @@ import { readComments, writeComment } from '../server/comments.mjs';
 const testedId = 'CVE-2026-999999';
 const tryDate = '2026-11-24';
 const patch = {
-  ...snapshot.items.find(item => item.id === 'CVE-2026-123007'), id:testedId, date:tryDate
+  ...snapshot.items.find(item => item.id === 'CVE-2026-123007'), id:testedId, date:tryDate, aliases:[]
 };
 const entry = {
   id:testedId, published:tryDate + 'T01:00:00Z',
@@ -112,7 +112,10 @@ test('severity distribution and pagination use the same grades and keep every al
   assert.equal(search.pageItems[0].matchedId, id);
   assert.equal(search.detail.id, 'WIN11-2026-11');
   const nginx = alertCatalog.display(snapshot, { tab: 'search', query: 'Nginx' });
-  assert.ok(nginx.count > 5);
+  assert.equal(nginx.count, 2);
+  const nginxAlias = alertCatalog.display(snapshot, { tab:'search', query:'CVE-2026-121810' });
+  assert.equal(nginxAlias.count, 1);
+  assert.equal(nginxAlias.pageItems[0].id, 'CVE-2026-123007');
   assert.equal(nginx.pageItems.length, nginx.count);
   assert.equal(nginx.nextSearchLimit, 0);
   const broadQuery = { tab: 'search', query: '漏洞' };
@@ -122,6 +125,31 @@ test('severity distribution and pagination use the same grades and keep every al
   const more = alertCatalog.display(snapshot, { ...broadQuery, searchLimit: broad.nextSearchLimit });
   assert.equal(more.pageItems.length, broad.nextSearchLimit);
   assert.equal(more.pageItems.slice(0, broad.pageItems.length).map(item => item.id).join(), broad.pageItems.map(item => item.id).join());
+});
+
+test('the designer preview filters verified data and fits the number of cards to available space', () => {
+  const sandbox = { module: { exports: {} } };
+  runInNewContext(readFileSync(new URL('../web/designer-catalog.js', import.meta.url), 'utf8'), sandbox);
+  const catalog = sandbox.module.exports;
+  const state = { tab:'home' };
+  const view = catalog.display(snapshot,state);
+  const severe = catalog.display(snapshot,{ ...state, severity:'critical' });
+  assert.equal(severe.count,view.severityChart.bubbles.find(bubble => bubble.id === 'critical').count);
+  assert.ok(severe.pageItems.every(item => item.severity === 'critical'));
+
+  const incidents = catalog.display(snapshot,{ ...state, category:'incident' });
+  assert.ok(incidents.pageItems.every(item => item.category === 'incident'));
+  assert.equal(incidents.home.feature.category,'incident');
+  assert.equal(catalog.display(snapshot,{ ...state, dateRange:{ start:'2026-12-05', end:'2026-12-05' }, category:'incident' }).home.feature,null);
+
+  const shortCards = new Map(snapshot.items.map(item => [item.id,40]));
+  const sized = catalog.display(snapshot,state,{ panelHeight:672, measureItems:() => shortCards });
+  assert.ok(sized.pageItems.length > 3);
+  const alias = 'CVE-2026-140331';
+  const gitlab = catalog.display(snapshot,{ tab:'search', query:alias, id:alias });
+  assert.equal(gitlab.pageItems[0].matchedId,alias);
+  assert.equal(gitlab.detail.scoreLabel,'公告评分');
+  assert.equal(gitlab.detail.timeLabel,'');
 });
 
 test('publication timestamps use Beijing time and KEV collection does not change chronological order', t => {

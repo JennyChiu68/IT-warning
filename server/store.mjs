@@ -1,9 +1,12 @@
 import { DatabaseSync } from 'node:sqlite';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const snapshot = JSON.parse(readFileSync(new URL('../miniprogram/shared/snapshot.json', import.meta.url), 'utf8'));
+const snapshotContent = readFileSync(new URL('../miniprogram/shared/snapshot.json', import.meta.url), 'utf8');
+const snapshotHash = createHash('sha256').update(snapshotContent).digest('hex');
+export const snapshot = JSON.parse(snapshotContent);
 const defaultPath = fileURLToPath(new URL('../var/alerts.sqlite', import.meta.url));
 export const priority = item => item.level === 'critical' || !!item.kev ||
   (item.category === 'incident' && item.level === 'high');
@@ -164,14 +167,16 @@ export function openStore(path = process.env.DB_PATH || defaultPath) {
       db.exec("UPDATE alerts SET display_date=json_extract(content,'$.date') WHERE display_date<>json_extract(content,'$.date')");
       setMeta('publicationOrder','1');
     }
-    if ((meta('snapshotDate') || '') >= snapshot.checkedAt) return;
+    const snapshotDate = meta('snapshotDate') || '';
+    if (snapshotDate > snapshot.checkedAt || (snapshotDate === snapshot.checkedAt && meta('snapshotHash') === snapshotHash)) return;
     for (const item of snapshot.items) {
       const previous = q('SELECT origin,active FROM alerts WHERE id=?').get(item.id);
       if (!previous || (previous.active && previous.origin === 'seed')) save(item,'seed',false);
     }
-    if (!meta('checkedAt')) setMeta('checkedAt',snapshot.checkedAt);
-    if (!meta('kevVersion')) setMeta('kevVersion',snapshot.kevVersion);
+    if ((meta('checkedAt') || '') < snapshot.checkedAt) setMeta('checkedAt',snapshot.checkedAt);
+    if ((meta('kevVersion') || '') < snapshot.kevVersion) setMeta('kevVersion',snapshot.kevVersion);
     setMeta('snapshotDate',snapshot.checkedAt);
+    setMeta('snapshotHash',snapshotHash);
   });
 
   return {

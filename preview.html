@@ -123,6 +123,7 @@ body:has(.sheet[open]) { overflow:hidden; }
 .bubble-plot { position:relative; width:100%; }
 .severity-bubble { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border-radius:50%; color:var(--ink); background:radial-gradient(circle closest-side,#fffdfd 16%,var(--bubble-tint) 87%,var(--bubble-fade) 100%); user-select:none; }
 .severity-bubble:focus-visible { z-index:1; }
+.severity-bubble[aria-pressed="true"] { outline:1px solid var(--blue); outline-offset:2px; }
 .bubble-name { font-size:13px; font-weight:650; line-height:18px; white-space:nowrap; }
 .bubble-count { font-family:var(--din); font-size:23px; line-height:1; font-weight:700; }
 .severity-bubble.compact .bubble-name { font-size:11px; line-height:14px; }
@@ -358,121 +359,6 @@ body:has(.sheet[open]) { overflow:hidden; }
   "checkedAt": "2026-12-09T07:27:01.282Z",
   "kevVersion": "2026.12.08",
   "items": [
-    {
-      "id": "SHAREPOINT-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft SharePoint Server",
-        "SharePoint Server"
-      ],
-      "level": "critical",
-      "badge": "SharePoint",
-      "aliases": [
-        "CVE-2026-130196",
-        "CVE-2026-136561",
-        "CVE-2026-136562"
-      ],
-      "title": "微软 SharePoint Server 发布严重漏洞修复",
-      "summary": "微软 12 月公告修复多项 SharePoint Server 远程代码执行漏洞，相关 CVSS 3.1 评分最高为 9.8。",
-      "impact": "涉及微软公告列明的自建 SharePoint Server 版本和组件。",
-      "fix": "按所用 SharePoint Server 版本安装微软列出的 12 月安全更新，并完成该版本要求的更新后配置步骤。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "微软 SharePoint 漏洞公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
-    {
-      "id": "VISIO-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft Visio",
-        "Microsoft Office"
-      ],
-      "level": "critical",
-      "badge": "Visio",
-      "aliases": [
-        "CVE-2026-130095",
-        "CVE-2026-130098",
-        "CVE-2026-130134"
-      ],
-      "title": "微软 Visio 12 月更新修复严重漏洞",
-      "summary": "微软 12 月安全更新包含多项 Visio 远程代码执行漏洞修复，相关 CVSS 3.1 评分最高为 9.8。",
-      "impact": "影响微软安全更新指南列出的 Visio 版本。各 Office 和 Visio 分支使用不同更新包。",
-      "fix": "从 Office 更新通道或企业补丁管理工具安装与 Visio 版本对应的更新。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "微软 Visio 漏洞公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
-    {
-      "id": "WIN-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Windows",
-        "Windows 11",
-        "Windows 10",
-        "Windows Server",
-        "OpenSSH"
-      ],
-      "level": "critical",
-      "badge": "Windows",
-      "aliases": [
-        "CVE-2026-122851",
-        "CVE-2026-125570",
-        "CVE-2026-132566",
-        "CVE-2026-135352",
-        "CVE-2026-135353",
-        "CVE-2026-135312"
-      ],
-      "title": "Windows 12 月安全更新修复多项严重漏洞",
-      "summary": "微软发布 Windows 12 月例行安全更新，修复 OpenSSH、Kerberos、QUIC 等组件中的严重漏洞。",
-      "impact": "补丁范围包括部分 Windows 11、Windows 10 和 Windows Server 分支。单项漏洞仅影响微软公告列明的版本或已启用对应组件的设备。",
-      "fix": "按设备版本安装 12 月累积安全更新。Windows 11 24H2、25H2、26H2 用户可核对 KB5135566，其他分支按微软对应更新记录安装。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "Windows 11 更新 KB5135566",
-          "url": "https://support.microsoft.com/help/5135566"
-        },
-        {
-          "name": "微软 OpenSSH 公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
     {
       "id": "CVE-2026-109113",
       "date": "2026-12-09",
@@ -868,42 +754,115 @@ body:has(.sheet[open]) { overflow:hidden; }
       "metric": null
     },
     {
-      "id": "CVE-2026-145693",
-      "date": "2026-12-07",
-      "publishedAt": "2026-12-06T16:00:00.000Z",
-      "kev": "2026-12-07",
+      "id": "SHAREPOINT-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
       "category": "server",
       "kind": "vulnerability",
       "products": [
-        "Microsoft Exchange Server",
-        "Outlook on the web"
+        "Microsoft SharePoint Server",
+        "SharePoint Server"
       ],
       "level": "critical",
-      "badge": "Exchange",
-      "aliases": [],
-      "title": "微软 Exchange Server 严重漏洞已遭利用",
-      "summary": "微软确认自建 Exchange Server 的 Outlook 网页端存在严重漏洞，已被实际利用。CISA 于 12 月 7 日列入已知遭利用目录。",
-      "impact": "影响自建 Exchange Server Subscription Edition 的 Outlook 网页端。微软说明 Exchange Online 不受这项漏洞影响。",
-      "fix": "按微软指引启用并核验紧急缓解措施。12 月例行安全更新未包含本漏洞的永久修复，部署后仍需保留已生效的缓解措施。",
+      "badge": "SharePoint",
+      "aliases": [
+        "CVE-2026-130196",
+        "CVE-2026-136561",
+        "CVE-2026-136562"
+      ],
+      "title": "微软 SharePoint Server 发布严重漏洞修复",
+      "summary": "微软 12 月公告修复多项 SharePoint Server 远程代码执行漏洞，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "涉及微软公告列明的自建 SharePoint Server 版本和组件。",
+      "fix": "按所用 SharePoint Server 版本安装微软列出的 12 月安全更新，并完成该版本要求的更新后配置步骤。",
       "sources": [
         {
-          "name": "微软安全更新指南",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
         },
         {
-          "name": "微软 Exchange 缓解公告",
-          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
-        },
-        {
-          "name": "微软 12 月 Exchange 更新",
-          "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
-        },
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          "name": "微软 SharePoint 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196"
         }
       ],
-      "score": 9.3,
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "VISIO-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Visio",
+        "Microsoft Office"
+      ],
+      "level": "critical",
+      "badge": "Visio",
+      "aliases": [
+        "CVE-2026-130095",
+        "CVE-2026-130098",
+        "CVE-2026-130134"
+      ],
+      "title": "微软 Visio 12 月更新修复严重漏洞",
+      "summary": "微软 12 月安全更新包含多项 Visio 远程代码执行漏洞修复，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "影响微软安全更新指南列出的 Visio 版本。各 Office 和 Visio 分支使用不同更新包。",
+      "fix": "从 Office 更新通道或企业补丁管理工具安装与 Visio 版本对应的更新。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "微软 Visio 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "WIN-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Windows",
+        "Windows 11",
+        "Windows 10",
+        "Windows Server",
+        "OpenSSH"
+      ],
+      "level": "critical",
+      "badge": "Windows",
+      "aliases": [
+        "CVE-2026-122851",
+        "CVE-2026-125570",
+        "CVE-2026-132566",
+        "CVE-2026-135352",
+        "CVE-2026-135353",
+        "CVE-2026-135312"
+      ],
+      "title": "Windows 12 月安全更新修复多项严重漏洞",
+      "summary": "微软发布 Windows 12 月例行安全更新，修复 OpenSSH、Kerberos、QUIC 等组件中的严重漏洞。",
+      "impact": "补丁范围包括部分 Windows 11、Windows 10 和 Windows Server 分支。单项漏洞仅影响微软公告列明的版本或已启用对应组件的设备。",
+      "fix": "按设备版本安装 12 月累积安全更新。Windows 11 24H2、25H2、26H2 用户可核对 KB5135566，其他分支按微软对应更新记录安装。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "Windows 11 更新 KB5135566",
+          "url": "https://support.microsoft.com/help/5135566"
+        },
+        {
+          "name": "微软 OpenSSH 公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
+        }
+      ],
+      "score": 9.8,
       "metric": "CVSS 3.1"
     },
     {
@@ -1008,6 +967,44 @@ body:has(.sheet[open]) { overflow:hidden; }
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-145693",
+      "date": "2026-12-06",
+      "kev": "2026-12-07",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Exchange Server",
+        "Outlook on the web"
+      ],
+      "level": "critical",
+      "badge": "Exchange",
+      "aliases": [],
+      "title": "微软 Exchange Server 严重漏洞已遭利用",
+      "summary": "微软确认自建 Exchange Server 的 Outlook 网页端存在严重漏洞，已被实际利用。CISA 于 12 月 7 日列入已知遭利用目录。",
+      "impact": "影响自建 Exchange Server Subscription Edition 的 Outlook 网页端。微软说明 Exchange Online 不受这项漏洞影响。",
+      "fix": "按微软指引启用并核验紧急缓解措施。12 月例行安全更新未包含本漏洞的永久修复，部署后仍需保留已生效的缓解措施。",
+      "sources": [
+        {
+          "name": "微软安全更新指南",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+        },
+        {
+          "name": "微软 Exchange 缓解公告",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "name": "微软 12 月 Exchange 更新",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "KUBIO-2026-12-06",
@@ -2268,190 +2265,6 @@ body:has(.sheet[open]) { overflow:hidden; }
       "metric": "CVSS 3.1"
     },
     {
-      "id": "CVE-2026-121810",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:29.375Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163927"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123007",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:29.008Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx HTTP/2 内存破坏严重漏洞",
-      "summary": "Nginx 发布补丁修复 HTTP/2 内存破坏问题，面向外网的实例应优先更新。",
-      "impact": "涉及启用 HTTP/2 的受影响 Nginx 开源版或 Nginx Plus 配置。开源版受影响范围为 1.9.5 至 1.31.8，各分支以厂商公告为准。",
-      "fix": "稳定版升级至 1.30.7 或更新版本，主线版升级至 1.31.9 或更新版本。Nginx Plus 用户按 F5 支持矩阵升级。",
-      "sources": [
-        {
-          "name": "Nginx",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "F5",
-          "url": "https://my.f5.com/manage/s/article/K000163926"
-        },
-        {
-          "name": "CVE 官方记录",
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-123007"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-113425",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:28.642Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163931"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123634",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:28.277Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163925"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-118899",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:27.916Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "high",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163930"
-        }
-      ],
-      "score": 8.7,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123633",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:27.197Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163928"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
       "id": "CVE-2026-114938",
       "date": "2026-11-18",
       "publishedAt": "2026-11-17T21:32:03.183Z",
@@ -2488,6 +2301,53 @@ body:has(.sheet[open]) { overflow:hidden; }
       ],
       "score": 8.1,
       "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-123007",
+      "date": "2026-11-18",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Nginx"
+      ],
+      "level": "critical",
+      "badge": "Nginx",
+      "aliases": [
+        "CVE-2026-125283",
+        "CVE-2026-123633",
+        "CVE-2026-121810",
+        "CVE-2026-123634",
+        "CVE-2026-113425",
+        "CVE-2026-120967",
+        "CVE-2026-120993",
+        "CVE-2026-123640",
+        "CVE-2026-118899"
+      ],
+      "title": "Nginx 1.31.9 和 1.30.7 修复多项严重漏洞",
+      "summary": "Nginx 发布一批安全修复，涉及 HTTP/2、HTTP/3、DNS 解析及邮件代理等组件。多项问题落在同一批修复版本。",
+      "impact": "开源版各版本的影响随启用的组件和配置而异。Nginx Plus 及发行版软件包适用范围以各供应商公告为准。",
+      "fix": "稳定版升级至 1.30.7 或更新版本，主线版升级至 1.31.9 或更新版本。Nginx Plus 用户按 F5 支持矩阵升级。",
+      "sources": [
+        {
+          "name": "Nginx",
+          "url": "https://nginx.org/en/security_advisories.html"
+        },
+        {
+          "name": "F5",
+          "url": "https://my.f5.com/manage/s/article/K000163926"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-123007"
+        },
+        {
+          "name": "Nginx 主线版更新日志",
+          "url": "https://nginx.org/en/CHANGES"
+        }
+      ],
+      "score": 9.2,
+      "metric": "CVSS 4.0"
     },
     {
       "id": "CVE-2026-129448",
@@ -2735,38 +2595,6 @@ body:has(.sheet[open]) { overflow:hidden; }
       "metric": "CVSS 3.1"
     },
     {
-      "id": "CVE-2026-124194",
-      "date": "2026-11-11",
-      "publishedAt": "2026-11-10T16:00:00.000Z",
-      "kev": "2026-11-10",
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft Outlook",
-        "Microsoft 365 Apps",
-        "Microsoft Office"
-      ],
-      "level": "notice",
-      "badge": "Outlook",
-      "aliases": [],
-      "title": "微软 Outlook 安全漏洞已遭利用",
-      "summary": "微软已为 Outlook 发布安全修复。CISA 将该漏洞纳入已知遭利用目录，使用相关办公套件的用户需优先检查。",
-      "impact": "影响微软公告列明的 Microsoft 365 Apps 企业版、Office LTSC 2021 和 2024 中的受影响 Outlook 构建。",
-      "fix": "通过对应 Office 更新通道安装微软 11 月安全补丁或后续受支持的更新，核对版本已达到厂商修复要求。",
-      "sources": [
-        {
-          "name": "微软 Outlook 安全公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
-        },
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        }
-      ],
-      "score": 6.5,
-      "metric": "CVSS 3.1"
-    },
-    {
       "id": "NODEJS-2026-11",
       "date": "2026-11-11",
       "kev": null,
@@ -2832,6 +2660,37 @@ body:has(.sheet[open]) { overflow:hidden; }
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-124194",
+      "date": "2026-11-10",
+      "kev": "2026-11-10",
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Outlook",
+        "Microsoft 365 Apps",
+        "Microsoft Office"
+      ],
+      "level": "notice",
+      "badge": "Outlook",
+      "aliases": [],
+      "title": "微软 Outlook 安全漏洞已遭利用",
+      "summary": "微软已为 Outlook 发布安全修复。CISA 将该漏洞纳入已知遭利用目录，使用相关办公套件的用户需优先检查。",
+      "impact": "影响微软公告列明的 Microsoft 365 Apps 企业版、Office LTSC 2021 和 2024 中的受影响 Outlook 构建。",
+      "fix": "通过对应 Office 更新通道安装微软 11 月安全补丁或后续受支持的更新，核对版本已达到厂商修复要求。",
+      "sources": [
+        {
+          "name": "微软 Outlook 安全公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 6.5,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "CVE-2026-133469",
@@ -3654,7 +3513,7 @@ const IT_WARNING_ICONS = {
   const categories = [
     { id: 'all', name: '全部' }, { id: 'server', name: '服务器' },
     { id: 'runtime', name: '开发栈' }, { id: 'system', name: '操作系统' },
-    { id: 'mobile', name: '移动端' }
+    { id: 'mobile', name: '移动端' }, { id: 'incident', name: '安全事件' }
   ];
   const tabs = [
     { id: 'home', name: '首页', icon: 'pulse' }, { id: 'search', name: '搜索', icon: 'search' },
@@ -3668,6 +3527,7 @@ const IT_WARNING_ICONS = {
   const severityRanks = Object.fromEntries(levels.map((level, rank) => [level.id, rank]));
   const severityGuide = levels.filter(level => level.range);
   const alwaysShownLevels = new Set(['medium','low']);
+  const cveId = /^CVE-\d{4}-\d{4,}$/;
   const timelinePageSize = 3;
   const searchBatchSize = 12;
   const productIcons = new Map([
@@ -3714,15 +3574,18 @@ const IT_WARNING_ICONS = {
   }
 
   function formatItems(items) {
-    return items.map(item => {
+    const bundledIds = new Set(items.flatMap(item => item.aliases || []));
+    return items.filter(item => item.kev || !bundledIds.has(item.id)).map(item => {
       const severity = severityOf(item);
       const precise = chinaTime(item.publishedAt);
       const publicationDate = precise ? precise.slice(0, 10) : item.date;
       const dateLabel = precise ? precise.slice(0, 16).replace('T', ' ') : publicationDate;
       const icon = productIcon(item.products, item.category);
       const logo = item.products.map(product => brandLogos.get(normalize(product))).find(Boolean);
+      const identifiers = [item.id, ...(item.aliases || [])].filter(id => cveId.test(id));
       return {
         ...item, severity,
+        identifiers, scoreLabel: identifiers.length > 1 ? '公告评分' : 'CVSS 评分',
         productIcon:icon,
         brandLogo:logo ? 'brand-' + logo : icon.startsWith('brand-') ? icon : '',
         levelName: levels[severityRanks[severity]].name,
@@ -3879,12 +3742,11 @@ const IT_WARNING_ICONS = {
     return positions;
   }
 
-  function homeFeature(items, following, day) {
-    if (!day) return { feature:null, featureFollowed:false };
-    const start = new Date(Date.parse(day) - 6 * 86400000).toISOString().slice(0,10);
+  function homeFeature(items, following, range, customRange) {
+    const start = customRange ? range.start : new Date(Date.parse(range.end) - 6 * 86400000).toISOString().slice(0,10);
     const feature = items.reduce((best, item) => {
       const date = item.kev || item.dateKey.slice(0,10);
-      if (date < start || date > day) return best;
+      if (date < start || date > range.end) return best;
       if (!best) return item;
       const order = Number(Boolean(best.kev)) - Number(Boolean(item.kev)) ||
         severityRanks[item.severity] - severityRanks[best.severity] ||
@@ -3901,7 +3763,6 @@ const IT_WARNING_ICONS = {
   }
 
   function pageOffsetsByHeight(items, bodyHeight, pageWidth, measureItems) {
-    const pageSize = bodyHeight < 486 ? 2 : timelinePageSize;
     const days = timelineDays(items);
     const measured = measureItems?.(days);
     const contentWidth = Math.max(1, pageWidth - 110);
@@ -3918,8 +3779,7 @@ const IT_WARNING_ICONS = {
           20 * lines(item.summary,13,contentWidth)));
       for (const [index,height] of heights.entries()) {
         const extra = index === 0 ? 30 + (used ? 14 : 0) : 14;
-        const pageFull = cursor - offsets[offsets.length - 1] >= pageSize;
-        if (pageFull || (used && used + extra + height > bodyHeight)) {
+        if (used && used + extra + height > bodyHeight) {
           offsets.push(cursor);
           used = 30 + height;
         } else {
@@ -3986,7 +3846,8 @@ const IT_WARNING_ICONS = {
         (category === 'all' || item.category === category || (category === 'system' && item.products.includes('macOS')));
     });
     const severityCounts = all.length ? severityOverview(scope) : [];
-    const defaultOverview = category === 'all' && dateRange.start === defaultDateRange.start && dateRange.end === defaultDateRange.end;
+    const defaultSpan = dateRange.start === defaultDateRange.start && dateRange.end === defaultDateRange.end;
+    const defaultOverview = category === 'all' && defaultSpan;
     const chartLevels = scope.length ? severityCounts.filter(level =>
       level.count > 0 || (defaultOverview && alwaysShownLevels.has(level.id))) : [];
     const selectableLevels = (severityCounts.length ? severityCounts : levels)
@@ -4008,9 +3869,7 @@ const IT_WARNING_ICONS = {
     const names = [...new Set([...topics, ...all.flatMap(item => item.products)])];
     const topicList = names.map(name => ({ name, selected: following.includes(name), icon: productIcon([name]) }));
     const item = findItem(all,state.id);
-    const detail = item ? {
-      ...item, relatedIds:[...new Set([item.id, ...(item.aliases || [])])].filter(id => id !== state.id)
-    } : null;
+    const detail = item || null;
     return {
       pageItems, timeline:searching ? [] : timelineDays(pageItems,timelinePage.nextItem), count:items.length, queryActive:Boolean(query), activeDateRange:dateRange,
       updateLabel: updateTime ? updateTime.slice(0, 4) + '年' + updateTime.slice(5, 7) + '月' + updateTime.slice(8, 10) + '日 ' + updateTime.slice(11, 16) : '',
@@ -4021,7 +3880,7 @@ const IT_WARNING_ICONS = {
       nextSearchLimit:searching && searchLimit < items.length ? Math.min(searchLimit + searchBatchSize, items.length) : 0,
       severityCounts, severityFilters, activeSeverity:selectedLevel?.id || 'all', severityName:selectedLevel?.name || '',
       severityDescription:severityCounts.map(level => `${level.name} ${level.count} 条`).join('，'),
-      home: homeFeature(all, following, updateDate),
+      home: homeFeature(scope, following, dateRange, !defaultSpan),
       topicList, popularTopics: topicList.slice(0, 8),
       detail,
       followed: following.length
@@ -4063,12 +3922,12 @@ const IT_WARNING_ICONS = {
   }));
 
   function itemLines(item, detailed = false) {
-    const identifiers = detailed ? [item.id, ...item.aliases].join('、') : item.id;
+    const identifiers = detailed ? item.identifiers.join('、') : item.identifiers[0];
     return [
       item.title,
       [identifiers, item.levelName, item.kev && ('KEV 收录于 ' + item.kev), item.dateTitle].filter(Boolean).join(' · '),
       detailed && ('产品：' + item.products.join('、')),
-      detailed && item.score != null && ((item.metric || 'CVSS') + '：' + item.score + ' / 10'),
+      detailed && item.score != null && (item.scoreLabel + '（' + (item.metric || 'CVSS') + '） ' + item.score + ' / 10'),
       detailed && ('修复建议：' + item.fix),
       detailed && ('影响范围：' + item.impact),
       item.summary
@@ -4259,14 +4118,15 @@ function header(view) {
 
 function homePage(view) {
   const { feature, featureFollowed } = view.home;
-  const label = `<span id="highest-risk" class="lead-label">${icon('tdesign-warning','lead-warning','svg')}<span>近日最严重漏洞</span></span>`;
+  const leadLabel = state.category === 'incident' ? '重点安全事件' : state.dateRange ? '区间重点预警' : '近日最严重漏洞';
+  const label = `<span id="highest-risk" class="lead-label">${icon('tdesign-warning','lead-warning','svg')}<span>${leadLabel}</span></span>`;
   return `<section class="home-section dashboard-card" aria-labelledby="highest-risk">
       ${feature ? `<button class="lead-alert" data-action="detail" data-value="${esc(feature.id)}">
         <span class="lead-status-row">${label}<time class="lead-date" datetime="${esc(feature.publishedAt || feature.date)}">${esc(feature.dateLabel)}</time></span>
         <span class="lead-title">${brandLogo(feature.brandLogo)}<span class="lead-title-text">${esc(feature.title)}</span></span>
         ${feature.kev || featureFollowed ? `<span class="lead-meta">${tags(feature, { hideSeverity:true })}${featureFollowed ? '<span class="relevance">你关注的产品</span>' : ''}</span>` : ''}
         <span class="lead-fix">${esc(feature.fix)}</span>
-      </button>` : `${label}<p class="empty">${feed.checkedAt ? '近期暂无已收录的预警' : '正在获取预警…'}</p>`}
+      </button>` : `${label}<p class="empty">${feed.checkedAt ? '当前范围暂无重点预警' : '正在获取预警…'}</p>`}
     </section>
     ${alertsSection(view)}`;
 }
@@ -4297,7 +4157,8 @@ function overview(view) {
       role="group" aria-label="严重程度气泡图，${esc(view.severityDescription)}">
       ${view.severityChart.bubbles.map((level,index) => `<button class="severity-bubble severity-${level.id} ${level.compact ? 'compact' : ''}"
         style="left:${level.x}px;top:${level.y}px;width:${level.size}px;height:${level.size}px"
-        data-action="severity-hint" data-bubble-index="${index}" aria-label="${level.hint}">
+        data-action="severity-bubble" data-value="${level.id}" data-bubble-index="${index}" aria-label="${level.hint}"
+        aria-pressed="${view.activeSeverity === level.id}" aria-controls="timeline-results">
         <span class="bubble-name">${level.name}</span>
         <strong class="bubble-count">${level.count}</strong>
       </button>`).join('')}
@@ -4327,12 +4188,15 @@ function timeline(days, empty) {
 
 function rows(items, empty) {
   if (!items.length) return '<p class="empty">' + esc(empty) + '</p>';
-  return `<div class="stack">${items.map(item => `<button class="row" data-action="detail" data-value="${esc(item.matchedId || item.id)}">
+  return `<div class="stack">${items.map(item => {
+    const identifier = item.matchedId || item.identifiers[0];
+    return `<button class="row" data-action="detail" data-value="${esc(item.matchedId || item.id)}">
     <span class="product-symbol">${icon(item.productIcon,'product-icon')}</span>
     <span class="row-main"><span class="row-label">${esc(item.title)}</span>
-      <span class="meta">${tags(item)} <time class="row-date" datetime="${esc(item.publishedAt || item.date)}" title="${esc(item.dateTitle)}">${esc(item.dateLabel)}</time>${item.matchedId ? `<span class="matched-id">${esc(item.matchedId)}</span>` : ''}</span>
+      <span class="meta">${tags(item)} <time class="row-date" datetime="${esc(item.publishedAt || item.date)}" title="${esc(item.dateTitle)}">${esc(item.dateLabel)}</time>${identifier ? `<span class="matched-id">${esc(identifier)}</span>` : ''}</span>
     </span>${icon('arrow','row-arrow')}
-  </button>`).join('')}</div>`;
+  </button>`;
+  }).join('')}</div>`;
 }
 
 function timelineOptions() {
@@ -4386,7 +4250,7 @@ function alertsSection(view) {
           <h2 id="timeline-title" class="heading" tabindex="-1">漏洞事件时间轴</h2>
         </div>
         ${filterTabs(view.severityFilters,view.activeSeverity,'severity','按严重程度筛选')}
-        <div class="feed-results timeline-scroll">${timeline(view.timeline, feed.checkedAt ? '当前条件下暂无预警' : '正在获取预警…')}</div>
+        <div class="feed-results timeline-scroll" id="timeline-results">${timeline(view.timeline, feed.checkedAt ? '当前条件下暂无预警' : '正在获取预警…')}</div>
         ${pageCount > 1 ? timelinePager(page,pageCount) : ''}
       </section>
     </div>
@@ -4444,6 +4308,8 @@ function results(view) {
 function detail(view) {
   const item = view.detail;
   if (!item) return `<header class="detail-head"><h1 class="detail-title">预警详情</h1></header><main class="main"><p class="empty">这条预警暂不可查看</p></main>`;
+  const primaryId = item.identifiers.includes(state.id) ? state.id : item.identifiers[0];
+  const relatedIds = item.identifiers.filter(id => id !== primaryId);
   const row = (label, iconName, content, { centerLabel = false } = {}) => `<tr class="detail-row">
     <th class="detail-label${centerLabel ? ' detail-label-centered' : ''}" scope="row"><span class="detail-label-text">${icon(iconName,'detail-row-icon','svg')}${label}</span></th>
     <td class="detail-content">${content}</td>
@@ -4455,15 +4321,15 @@ function detail(view) {
   <main class="main detail-main">
     <div class="dashboard-card detail-card">
       <table class="detail-table" aria-label="影响范围与漏洞信息"><tbody>
-        ${row('严重程度','detail-severity',tags(item))}
+        ${row(item.identifiers.length > 1 ? '公告等级' : '严重程度','detail-severity',tags(item))}
         ${row('公布时间','detail-date',`<time datetime="${esc(item.timeLabel ? item.publishedAt : item.dateKey)}">${esc(item.dateLabel)}${item.timeLabel ? '（北京时间）' : ''}</time>`)}
         ${item.kev ? row('KEV 收录','detail-date',`<time datetime="${esc(item.kev)}">${esc(item.kev)}</time>`) : ''}
         ${row('影响范围','detail-impact',esc(item.impact),{ centerLabel:true })}
-        ${row('漏洞编号','detail-id',`
-          <span class="detail-id">${esc(state.id)}</span>
-          ${item.relatedIds.length ? `<ul class="related-id-list">${item.relatedIds.map(id => `<li class="related-id-row"><span class="detail-id">${esc(id)}</span><span class="related-id-tag">相关编号</span></li>`).join('')}</ul>` : ''}`,{ centerLabel:true })}
-        ${row('CVSS 评分','detail-score',item.score != null
-          ? `<b class="score">${esc(item.score)}</b> / 10 ${item.metric && item.metric !== 'CVSS' ? `<span class="detail-metric">${esc(item.metric)}</span>` : ''}`
+        ${primaryId ? row(item.identifiers.length > 1 ? '涉及编号' : '漏洞编号','detail-id',`
+          <span class="detail-id">${esc(primaryId)}</span>
+          ${relatedIds.length ? `<ul class="related-id-list">${relatedIds.map(id => `<li class="related-id-row"><span class="detail-id">${esc(id)}</span><span class="related-id-tag">相关编号</span></li>`).join('')}</ul>` : ''}`,{ centerLabel:true }) : ''}
+        ${row(item.scoreLabel,'detail-score',item.score != null
+          ? `<b class="score">${esc(item.score)}</b> / 10 ${item.metric && item.metric !== 'CVSS' ? `<span class="detail-metric">${esc(item.metric)}</span>` : ''}${item.identifiers.length > 1 && item.identifiers[0] === item.id ? `<span class="detail-metric">${esc(item.id)}</span>` : ''}`
           : '未提供')}
         ${row('修复建议','detail-repair',esc(item.fix),{ centerLabel:true })}
       </tbody></table>
@@ -4776,8 +4642,12 @@ app.addEventListener('click', async event => {
     });
     return;
   }
-  if (action === 'severity-hint') {
-    showSeverityHint(button);
+  if (action === 'severity-bubble') {
+    Object.assign(state,{ severity:state.severity === value ? 'all' : value, timelinePage:1 });
+    render();
+    const bubble = app.querySelector(`[data-action="severity-bubble"][data-value="${CSS.escape(value)}"]`);
+    bubble.focus({ preventScroll:true });
+    showSeverityHint(bubble);
     return;
   }
   if (action === 'back') {

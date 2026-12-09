@@ -3,121 +3,6 @@
   "kevVersion": "2026.12.08",
   "items": [
     {
-      "id": "SHAREPOINT-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft SharePoint Server",
-        "SharePoint Server"
-      ],
-      "level": "critical",
-      "badge": "SharePoint",
-      "aliases": [
-        "CVE-2026-130196",
-        "CVE-2026-136561",
-        "CVE-2026-136562"
-      ],
-      "title": "微软 SharePoint Server 发布严重漏洞修复",
-      "summary": "微软 12 月公告修复多项 SharePoint Server 远程代码执行漏洞，相关 CVSS 3.1 评分最高为 9.8。",
-      "impact": "涉及微软公告列明的自建 SharePoint Server 版本和组件。",
-      "fix": "按所用 SharePoint Server 版本安装微软列出的 12 月安全更新，并完成该版本要求的更新后配置步骤。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "微软 SharePoint 漏洞公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
-    {
-      "id": "VISIO-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft Visio",
-        "Microsoft Office"
-      ],
-      "level": "critical",
-      "badge": "Visio",
-      "aliases": [
-        "CVE-2026-130095",
-        "CVE-2026-130098",
-        "CVE-2026-130134"
-      ],
-      "title": "微软 Visio 12 月更新修复严重漏洞",
-      "summary": "微软 12 月安全更新包含多项 Visio 远程代码执行漏洞修复，相关 CVSS 3.1 评分最高为 9.8。",
-      "impact": "影响微软安全更新指南列出的 Visio 版本。各 Office 和 Visio 分支使用不同更新包。",
-      "fix": "从 Office 更新通道或企业补丁管理工具安装与 Visio 版本对应的更新。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "微软 Visio 漏洞公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
-    {
-      "id": "WIN-2026-12",
-      "date": "2026-12-09",
-      "publishedAt": "2026-12-08T16:00:00.000Z",
-      "kev": null,
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Windows",
-        "Windows 11",
-        "Windows 10",
-        "Windows Server",
-        "OpenSSH"
-      ],
-      "level": "critical",
-      "badge": "Windows",
-      "aliases": [
-        "CVE-2026-122851",
-        "CVE-2026-125570",
-        "CVE-2026-132566",
-        "CVE-2026-135352",
-        "CVE-2026-135353",
-        "CVE-2026-135312"
-      ],
-      "title": "Windows 12 月安全更新修复多项严重漏洞",
-      "summary": "微软发布 Windows 12 月例行安全更新，修复 OpenSSH、Kerberos、QUIC 等组件中的严重漏洞。",
-      "impact": "补丁范围包括部分 Windows 11、Windows 10 和 Windows Server 分支。单项漏洞仅影响微软公告列明的版本或已启用对应组件的设备。",
-      "fix": "按设备版本安装 12 月累积安全更新。Windows 11 24H2、25H2、26H2 用户可核对 KB5135566，其他分支按微软对应更新记录安装。",
-      "sources": [
-        {
-          "name": "微软 12 月安全更新",
-          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
-        },
-        {
-          "name": "Windows 11 更新 KB5135566",
-          "url": "https://support.microsoft.com/help/5135566"
-        },
-        {
-          "name": "微软 OpenSSH 公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
-        }
-      ],
-      "score": 9.8,
-      "metric": "CVSS 3.1"
-    },
-    {
       "id": "CVE-2026-109113",
       "date": "2026-12-09",
       "kev": null,
@@ -512,42 +397,115 @@
       "metric": null
     },
     {
-      "id": "CVE-2026-145693",
-      "date": "2026-12-07",
-      "publishedAt": "2026-12-06T16:00:00.000Z",
-      "kev": "2026-12-07",
+      "id": "SHAREPOINT-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
       "category": "server",
       "kind": "vulnerability",
       "products": [
-        "Microsoft Exchange Server",
-        "Outlook on the web"
+        "Microsoft SharePoint Server",
+        "SharePoint Server"
       ],
       "level": "critical",
-      "badge": "Exchange",
-      "aliases": [],
-      "title": "微软 Exchange Server 严重漏洞已遭利用",
-      "summary": "微软确认自建 Exchange Server 的 Outlook 网页端存在严重漏洞，已被实际利用。CISA 于 12 月 7 日列入已知遭利用目录。",
-      "impact": "影响自建 Exchange Server Subscription Edition 的 Outlook 网页端。微软说明 Exchange Online 不受这项漏洞影响。",
-      "fix": "按微软指引启用并核验紧急缓解措施。12 月例行安全更新未包含本漏洞的永久修复，部署后仍需保留已生效的缓解措施。",
+      "badge": "SharePoint",
+      "aliases": [
+        "CVE-2026-130196",
+        "CVE-2026-136561",
+        "CVE-2026-136562"
+      ],
+      "title": "微软 SharePoint Server 发布严重漏洞修复",
+      "summary": "微软 12 月公告修复多项 SharePoint Server 远程代码执行漏洞，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "涉及微软公告列明的自建 SharePoint Server 版本和组件。",
+      "fix": "按所用 SharePoint Server 版本安装微软列出的 12 月安全更新，并完成该版本要求的更新后配置步骤。",
       "sources": [
         {
-          "name": "微软安全更新指南",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
         },
         {
-          "name": "微软 Exchange 缓解公告",
-          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
-        },
-        {
-          "name": "微软 12 月 Exchange 更新",
-          "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
-        },
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          "name": "微软 SharePoint 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196"
         }
       ],
-      "score": 9.3,
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "VISIO-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Visio",
+        "Microsoft Office"
+      ],
+      "level": "critical",
+      "badge": "Visio",
+      "aliases": [
+        "CVE-2026-130095",
+        "CVE-2026-130098",
+        "CVE-2026-130134"
+      ],
+      "title": "微软 Visio 12 月更新修复严重漏洞",
+      "summary": "微软 12 月安全更新包含多项 Visio 远程代码执行漏洞修复，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "影响微软安全更新指南列出的 Visio 版本。各 Office 和 Visio 分支使用不同更新包。",
+      "fix": "从 Office 更新通道或企业补丁管理工具安装与 Visio 版本对应的更新。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "微软 Visio 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "WIN-2026-12",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Windows",
+        "Windows 11",
+        "Windows 10",
+        "Windows Server",
+        "OpenSSH"
+      ],
+      "level": "critical",
+      "badge": "Windows",
+      "aliases": [
+        "CVE-2026-122851",
+        "CVE-2026-125570",
+        "CVE-2026-132566",
+        "CVE-2026-135352",
+        "CVE-2026-135353",
+        "CVE-2026-135312"
+      ],
+      "title": "Windows 12 月安全更新修复多项严重漏洞",
+      "summary": "微软发布 Windows 12 月例行安全更新，修复 OpenSSH、Kerberos、QUIC 等组件中的严重漏洞。",
+      "impact": "补丁范围包括部分 Windows 11、Windows 10 和 Windows Server 分支。单项漏洞仅影响微软公告列明的版本或已启用对应组件的设备。",
+      "fix": "按设备版本安装 12 月累积安全更新。Windows 11 24H2、25H2、26H2 用户可核对 KB5135566，其他分支按微软对应更新记录安装。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "Windows 11 更新 KB5135566",
+          "url": "https://support.microsoft.com/help/5135566"
+        },
+        {
+          "name": "微软 OpenSSH 公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
+        }
+      ],
+      "score": 9.8,
       "metric": "CVSS 3.1"
     },
     {
@@ -652,6 +610,44 @@
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-145693",
+      "date": "2026-12-06",
+      "kev": "2026-12-07",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Exchange Server",
+        "Outlook on the web"
+      ],
+      "level": "critical",
+      "badge": "Exchange",
+      "aliases": [],
+      "title": "微软 Exchange Server 严重漏洞已遭利用",
+      "summary": "微软确认自建 Exchange Server 的 Outlook 网页端存在严重漏洞，已被实际利用。CISA 于 12 月 7 日列入已知遭利用目录。",
+      "impact": "影响自建 Exchange Server Subscription Edition 的 Outlook 网页端。微软说明 Exchange Online 不受这项漏洞影响。",
+      "fix": "按微软指引启用并核验紧急缓解措施。12 月例行安全更新未包含本漏洞的永久修复，部署后仍需保留已生效的缓解措施。",
+      "sources": [
+        {
+          "name": "微软安全更新指南",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+        },
+        {
+          "name": "微软 Exchange 缓解公告",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "name": "微软 12 月 Exchange 更新",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "KUBIO-2026-12-06",
@@ -1912,190 +1908,6 @@
       "metric": "CVSS 3.1"
     },
     {
-      "id": "CVE-2026-121810",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:29.375Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163927"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123007",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:29.008Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx HTTP/2 内存破坏严重漏洞",
-      "summary": "Nginx 发布补丁修复 HTTP/2 内存破坏问题，面向外网的实例应优先更新。",
-      "impact": "涉及启用 HTTP/2 的受影响 Nginx 开源版或 Nginx Plus 配置。开源版受影响范围为 1.9.5 至 1.31.8，各分支以厂商公告为准。",
-      "fix": "稳定版升级至 1.30.7 或更新版本，主线版升级至 1.31.9 或更新版本。Nginx Plus 用户按 F5 支持矩阵升级。",
-      "sources": [
-        {
-          "name": "Nginx",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "F5",
-          "url": "https://my.f5.com/manage/s/article/K000163926"
-        },
-        {
-          "name": "CVE 官方记录",
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-123007"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-113425",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:28.642Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163931"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123634",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:28.277Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163925"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-118899",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:27.916Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "high",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163930"
-        }
-      ],
-      "score": 8.7,
-      "metric": "CVSS 4.0"
-    },
-    {
-      "id": "CVE-2026-123633",
-      "date": "2026-11-18",
-      "publishedAt": "2026-11-18T15:23:27.197Z",
-      "kev": null,
-      "category": "server",
-      "kind": "vulnerability",
-      "products": [
-        "Nginx"
-      ],
-      "level": "critical",
-      "badge": "Nginx",
-      "aliases": [],
-      "title": "Nginx 安全更新",
-      "summary": "CVE 发布方已公布漏洞及修复信息，请核对设备和软件版本。",
-      "impact": "涉及 Nginx 的部分构建。请按所用版本、平台与厂商的受影响范围核对。",
-      "fix": "按所用分支升级至 1.31.9、1.30.7 或更新的修复版本。商业版本与发行版维护构建请参照对应厂商公告。",
-      "sources": [
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://nginx.org/en/security_advisories.html"
-        },
-        {
-          "name": "Nginx 安全公告",
-          "url": "https://my.f5.com/manage/s/article/K000163928"
-        }
-      ],
-      "score": 9.2,
-      "metric": "CVSS 4.0"
-    },
-    {
       "id": "CVE-2026-114938",
       "date": "2026-11-18",
       "publishedAt": "2026-11-17T21:32:03.183Z",
@@ -2132,6 +1944,53 @@
       ],
       "score": 8.1,
       "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-123007",
+      "date": "2026-11-18",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Nginx"
+      ],
+      "level": "critical",
+      "badge": "Nginx",
+      "aliases": [
+        "CVE-2026-125283",
+        "CVE-2026-123633",
+        "CVE-2026-121810",
+        "CVE-2026-123634",
+        "CVE-2026-113425",
+        "CVE-2026-120967",
+        "CVE-2026-120993",
+        "CVE-2026-123640",
+        "CVE-2026-118899"
+      ],
+      "title": "Nginx 1.31.9 和 1.30.7 修复多项严重漏洞",
+      "summary": "Nginx 发布一批安全修复，涉及 HTTP/2、HTTP/3、DNS 解析及邮件代理等组件。多项问题落在同一批修复版本。",
+      "impact": "开源版各版本的影响随启用的组件和配置而异。Nginx Plus 及发行版软件包适用范围以各供应商公告为准。",
+      "fix": "稳定版升级至 1.30.7 或更新版本，主线版升级至 1.31.9 或更新版本。Nginx Plus 用户按 F5 支持矩阵升级。",
+      "sources": [
+        {
+          "name": "Nginx",
+          "url": "https://nginx.org/en/security_advisories.html"
+        },
+        {
+          "name": "F5",
+          "url": "https://my.f5.com/manage/s/article/K000163926"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-123007"
+        },
+        {
+          "name": "Nginx 主线版更新日志",
+          "url": "https://nginx.org/en/CHANGES"
+        }
+      ],
+      "score": 9.2,
+      "metric": "CVSS 4.0"
     },
     {
       "id": "CVE-2026-129448",
@@ -2379,38 +2238,6 @@
       "metric": "CVSS 3.1"
     },
     {
-      "id": "CVE-2026-124194",
-      "date": "2026-11-11",
-      "publishedAt": "2026-11-10T16:00:00.000Z",
-      "kev": "2026-11-10",
-      "category": "system",
-      "kind": "vulnerability",
-      "products": [
-        "Microsoft Outlook",
-        "Microsoft 365 Apps",
-        "Microsoft Office"
-      ],
-      "level": "notice",
-      "badge": "Outlook",
-      "aliases": [],
-      "title": "微软 Outlook 安全漏洞已遭利用",
-      "summary": "微软已为 Outlook 发布安全修复。CISA 将该漏洞纳入已知遭利用目录，使用相关办公套件的用户需优先检查。",
-      "impact": "影响微软公告列明的 Microsoft 365 Apps 企业版、Office LTSC 2021 和 2024 中的受影响 Outlook 构建。",
-      "fix": "通过对应 Office 更新通道安装微软 11 月安全补丁或后续受支持的更新，核对版本已达到厂商修复要求。",
-      "sources": [
-        {
-          "name": "微软 Outlook 安全公告",
-          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
-        },
-        {
-          "name": "CISA KEV",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-        }
-      ],
-      "score": 6.5,
-      "metric": "CVSS 3.1"
-    },
-    {
       "id": "NODEJS-2026-11",
       "date": "2026-11-11",
       "kev": null,
@@ -2476,6 +2303,37 @@
       ],
       "score": null,
       "metric": null
+    },
+    {
+      "id": "CVE-2026-124194",
+      "date": "2026-11-10",
+      "kev": "2026-11-10",
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Outlook",
+        "Microsoft 365 Apps",
+        "Microsoft Office"
+      ],
+      "level": "notice",
+      "badge": "Outlook",
+      "aliases": [],
+      "title": "微软 Outlook 安全漏洞已遭利用",
+      "summary": "微软已为 Outlook 发布安全修复。CISA 将该漏洞纳入已知遭利用目录，使用相关办公套件的用户需优先检查。",
+      "impact": "影响微软公告列明的 Microsoft 365 Apps 企业版、Office LTSC 2021 和 2024 中的受影响 Outlook 构建。",
+      "fix": "通过对应 Office 更新通道安装微软 11 月安全补丁或后续受支持的更新，核对版本已达到厂商修复要求。",
+      "sources": [
+        {
+          "name": "微软 Outlook 安全公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 6.5,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "CVE-2026-133469",

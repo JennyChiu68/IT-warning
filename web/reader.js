@@ -22,12 +22,12 @@
   }));
 
   function itemLines(item, detailed = false) {
-    const identifiers = detailed ? [item.id, ...item.aliases].join('、') : item.id;
+    const identifiers = detailed ? item.identifiers.join('、') : item.identifiers[0];
     return [
       item.title,
       [identifiers, item.levelName, item.kev && ('KEV 收录于 ' + item.kev), item.dateTitle].filter(Boolean).join(' · '),
       detailed && ('产品：' + item.products.join('、')),
-      detailed && item.score != null && ((item.metric || 'CVSS') + '：' + item.score + ' / 10'),
+      detailed && item.score != null && (item.scoreLabel + '（' + (item.metric || 'CVSS') + '） ' + item.score + ' / 10'),
       detailed && ('修复建议：' + item.fix),
       detailed && ('影响范围：' + item.impact),
       item.summary

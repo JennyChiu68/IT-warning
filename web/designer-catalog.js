@@ -8,7 +8,7 @@
   const categories = [
     { id: 'all', name: '全部' }, { id: 'server', name: '服务器' },
     { id: 'runtime', name: '开发栈' }, { id: 'system', name: '操作系统' },
-    { id: 'mobile', name: '移动端' }
+    { id: 'mobile', name: '移动端' }, { id: 'incident', name: '安全事件' }
   ];
   const tabs = [
     { id: 'home', name: '首页', icon: 'pulse' }, { id: 'search', name: '搜索', icon: 'search' },
@@ -22,6 +22,7 @@
   const severityRanks = Object.fromEntries(levels.map((level, rank) => [level.id, rank]));
   const severityGuide = levels.filter(level => level.range);
   const alwaysShownLevels = new Set(['medium','low']);
+  const cveId = /^CVE-\d{4}-\d{4,}$/;
   const timelinePageSize = 3;
   const searchBatchSize = 12;
   const productIcons = new Map([
@@ -68,15 +69,18 @@
   }
 
   function formatItems(items) {
-    return items.map(item => {
+    const bundledIds = new Set(items.flatMap(item => item.aliases || []));
+    return items.filter(item => item.kev || !bundledIds.has(item.id)).map(item => {
       const severity = severityOf(item);
       const precise = chinaTime(item.publishedAt);
       const publicationDate = precise ? precise.slice(0, 10) : item.date;
       const dateLabel = precise ? precise.slice(0, 16).replace('T', ' ') : publicationDate;
       const icon = productIcon(item.products, item.category);
       const logo = item.products.map(product => brandLogos.get(normalize(product))).find(Boolean);
+      const identifiers = [item.id, ...(item.aliases || [])].filter(id => cveId.test(id));
       return {
         ...item, severity,
+        identifiers, scoreLabel: identifiers.length > 1 ? '公告评分' : 'CVSS 评分',
         productIcon:icon,
         brandLogo:logo ? 'brand-' + logo : icon.startsWith('brand-') ? icon : '',
         levelName: levels[severityRanks[severity]].name,
@@ -233,12 +237,11 @@
     return positions;
   }
 
-  function homeFeature(items, following, day) {
-    if (!day) return { feature:null, featureFollowed:false };
-    const start = new Date(Date.parse(day) - 6 * 86400000).toISOString().slice(0,10);
+  function homeFeature(items, following, range, customRange) {
+    const start = customRange ? range.start : new Date(Date.parse(range.end) - 6 * 86400000).toISOString().slice(0,10);
     const feature = items.reduce((best, item) => {
       const date = item.kev || item.dateKey.slice(0,10);
-      if (date < start || date > day) return best;
+      if (date < start || date > range.end) return best;
       if (!best) return item;
       const order = Number(Boolean(best.kev)) - Number(Boolean(item.kev)) ||
         severityRanks[item.severity] - severityRanks[best.severity] ||
@@ -255,7 +258,6 @@
   }
 
   function pageOffsetsByHeight(items, bodyHeight, pageWidth, measureItems) {
-    const pageSize = bodyHeight < 486 ? 2 : timelinePageSize;
     const days = timelineDays(items);
     const measured = measureItems?.(days);
     const contentWidth = Math.max(1, pageWidth - 110);
@@ -272,8 +274,7 @@
           20 * lines(item.summary,13,contentWidth)));
       for (const [index,height] of heights.entries()) {
         const extra = index === 0 ? 30 + (used ? 14 : 0) : 14;
-        const pageFull = cursor - offsets[offsets.length - 1] >= pageSize;
-        if (pageFull || (used && used + extra + height > bodyHeight)) {
+        if (used && used + extra + height > bodyHeight) {
           offsets.push(cursor);
           used = 30 + height;
         } else {
@@ -340,7 +341,8 @@
         (category === 'all' || item.category === category || (category === 'system' && item.products.includes('macOS')));
     });
     const severityCounts = all.length ? severityOverview(scope) : [];
-    const defaultOverview = category === 'all' && dateRange.start === defaultDateRange.start && dateRange.end === defaultDateRange.end;
+    const defaultSpan = dateRange.start === defaultDateRange.start && dateRange.end === defaultDateRange.end;
+    const defaultOverview = category === 'all' && defaultSpan;
     const chartLevels = scope.length ? severityCounts.filter(level =>
       level.count > 0 || (defaultOverview && alwaysShownLevels.has(level.id))) : [];
     const selectableLevels = (severityCounts.length ? severityCounts : levels)
@@ -362,9 +364,7 @@
     const names = [...new Set([...topics, ...all.flatMap(item => item.products)])];
     const topicList = names.map(name => ({ name, selected: following.includes(name), icon: productIcon([name]) }));
     const item = findItem(all,state.id);
-    const detail = item ? {
-      ...item, relatedIds:[...new Set([item.id, ...(item.aliases || [])])].filter(id => id !== state.id)
-    } : null;
+    const detail = item || null;
     return {
       pageItems, timeline:searching ? [] : timelineDays(pageItems,timelinePage.nextItem), count:items.length, queryActive:Boolean(query), activeDateRange:dateRange,
       updateLabel: updateTime ? updateTime.slice(0, 4) + '年' + updateTime.slice(5, 7) + '月' + updateTime.slice(8, 10) + '日 ' + updateTime.slice(11, 16) : '',
@@ -375,7 +375,7 @@
       nextSearchLimit:searching && searchLimit < items.length ? Math.min(searchLimit + searchBatchSize, items.length) : 0,
       severityCounts, severityFilters, activeSeverity:selectedLevel?.id || 'all', severityName:selectedLevel?.name || '',
       severityDescription:severityCounts.map(level => `${level.name} ${level.count} 条`).join('，'),
-      home: homeFeature(all, following, updateDate),
+      home: homeFeature(scope, following, dateRange, !defaultSpan),
       topicList, popularTopics: topicList.slice(0, 8),
       detail,
       followed: following.length
