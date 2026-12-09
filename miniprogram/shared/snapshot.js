@@ -1,7 +1,658 @@
 module.exports = {
-  "checkedAt": "2026-12-07T06:04:37.622Z",
-  "kevVersion": "2026.12.04",
+  "checkedAt": "2026-12-09T07:27:01.282Z",
+  "kevVersion": "2026.12.08",
   "items": [
+    {
+      "id": "SHAREPOINT-2026-12",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft SharePoint Server",
+        "SharePoint Server"
+      ],
+      "level": "critical",
+      "badge": "SharePoint",
+      "aliases": [
+        "CVE-2026-130196",
+        "CVE-2026-136561",
+        "CVE-2026-136562"
+      ],
+      "title": "微软 SharePoint Server 发布严重漏洞修复",
+      "summary": "微软 12 月公告修复多项 SharePoint Server 远程代码执行漏洞，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "涉及微软公告列明的自建 SharePoint Server 版本和组件。",
+      "fix": "按所用 SharePoint Server 版本安装微软列出的 12 月安全更新，并完成该版本要求的更新后配置步骤。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "微软 SharePoint 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130196"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "VISIO-2026-12",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Visio",
+        "Microsoft Office"
+      ],
+      "level": "critical",
+      "badge": "Visio",
+      "aliases": [
+        "CVE-2026-130095",
+        "CVE-2026-130098",
+        "CVE-2026-130134"
+      ],
+      "title": "微软 Visio 12 月更新修复严重漏洞",
+      "summary": "微软 12 月安全更新包含多项 Visio 远程代码执行漏洞修复，相关 CVSS 3.1 评分最高为 9.8。",
+      "impact": "影响微软安全更新指南列出的 Visio 版本。各 Office 和 Visio 分支使用不同更新包。",
+      "fix": "从 Office 更新通道或企业补丁管理工具安装与 Visio 版本对应的更新。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "微软 Visio 漏洞公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-130095"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "WIN-2026-12",
+      "date": "2026-12-09",
+      "publishedAt": "2026-12-08T16:00:00.000Z",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Windows",
+        "Windows 11",
+        "Windows 10",
+        "Windows Server",
+        "OpenSSH"
+      ],
+      "level": "critical",
+      "badge": "Windows",
+      "aliases": [
+        "CVE-2026-122851",
+        "CVE-2026-125570",
+        "CVE-2026-132566",
+        "CVE-2026-135352",
+        "CVE-2026-135353",
+        "CVE-2026-135312"
+      ],
+      "title": "Windows 12 月安全更新修复多项严重漏洞",
+      "summary": "微软发布 Windows 12 月例行安全更新，修复 OpenSSH、Kerberos、QUIC 等组件中的严重漏洞。",
+      "impact": "补丁范围包括部分 Windows 11、Windows 10 和 Windows Server 分支。单项漏洞仅影响微软公告列明的版本或已启用对应组件的设备。",
+      "fix": "按设备版本安装 12 月累积安全更新。Windows 11 24H2、25H2、26H2 用户可核对 KB5135566，其他分支按微软对应更新记录安装。",
+      "sources": [
+        {
+          "name": "微软 12 月安全更新",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+        },
+        {
+          "name": "Windows 11 更新 KB5135566",
+          "url": "https://support.microsoft.com/help/5135566"
+        },
+        {
+          "name": "微软 OpenSSH 公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-109113",
+      "date": "2026-12-09",
+      "kev": null,
+      "category": "runtime",
+      "kind": "vulnerability",
+      "products": [
+        "GitLab",
+        "GitLab CE",
+        "GitLab EE"
+      ],
+      "level": "high",
+      "badge": "GitLab",
+      "aliases": [
+        "CVE-2026-137111",
+        "CVE-2026-137112",
+        "CVE-2026-1006",
+        "CVE-2026-13349",
+        "CVE-2026-100167",
+        "CVE-2026-144707",
+        "CVE-2026-92884",
+        "CVE-2026-137740",
+        "CVE-2026-141365",
+        "CVE-2026-145260",
+        "CVE-2026-141181",
+        "CVE-2026-110942",
+        "CVE-2026-135063",
+        "CVE-2026-107339",
+        "CVE-2026-146781",
+        "CVE-2026-108294",
+        "CVE-2026-102431",
+        "CVE-2026-140331",
+        "CVE-2026-18735",
+        "CVE-2026-102494",
+        "CVE-2026-137125",
+        "CVE-2026-137811",
+        "CVE-2026-108091",
+        "CVE-2026-19227",
+        "CVE-2026-104903",
+        "CVE-2026-103689",
+        "CVE-2026-144987",
+        "CVE-2026-144986",
+        "CVE-2026-139868"
+      ],
+      "title": "GitLab CE/EE 发布 12 月安全补丁",
+      "summary": "GitLab 同一批公告修复多项权限校验及可用性问题，其中合并请求流水线权限漏洞评分为 8.5。",
+      "impact": "影响使用相关功能的 GitLab CE/EE 自建实例。各漏洞的受影响范围有差别，修复分支以官方补丁公告为准。",
+      "fix": "升级至所在分支的 19.6.3、19.5.10、19.4.12 或后续安全版本。",
+      "sources": [
+        {
+          "name": "GitLab 安全补丁公告",
+          "url": "https://docs.gitlab.com/ja-jp/releases/patches/patch-release-gitlab-19-6-3-released/"
+        }
+      ],
+      "score": 8.5,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "APSB26-204",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Adobe Acrobat",
+        "Adobe Acrobat Reader",
+        "Windows",
+        "macOS"
+      ],
+      "level": "high",
+      "badge": "Adobe",
+      "aliases": [
+        "CVE-2026-138017",
+        "CVE-2026-140209",
+        "CVE-2026-138022",
+        "CVE-2026-140208",
+        "CVE-2026-140203",
+        "CVE-2026-140200",
+        "CVE-2026-140198",
+        "CVE-2026-140195",
+        "CVE-2026-140185",
+        "CVE-2026-140172",
+        "CVE-2026-140169",
+        "CVE-2026-140167",
+        "CVE-2026-140158",
+        "CVE-2026-140143",
+        "CVE-2026-140140",
+        "CVE-2026-140061",
+        "CVE-2026-140215",
+        "CVE-2026-140210",
+        "CVE-2026-138020",
+        "CVE-2026-138018",
+        "CVE-2026-140192",
+        "CVE-2026-140188",
+        "CVE-2026-140178",
+        "CVE-2026-140164",
+        "CVE-2026-140161",
+        "CVE-2026-140157",
+        "CVE-2026-140154",
+        "CVE-2026-140151",
+        "CVE-2026-140149",
+        "CVE-2026-140146",
+        "CVE-2026-140141",
+        "CVE-2026-140137",
+        "CVE-2026-140213",
+        "CVE-2026-140212",
+        "CVE-2026-140214",
+        "CVE-2026-140206"
+      ],
+      "title": "Adobe Acrobat 和 Reader 修复多项高危漏洞",
+      "summary": "Adobe 发布 Acrobat 和 Reader 安全更新，修复可能导致代码执行等影响的多项高危漏洞。",
+      "impact": "涉及 Windows 和 macOS 上的 Acrobat、Acrobat Reader Continuous 分支与公告列明的 Acrobat 2024 分支。",
+      "fix": "Continuous 分支更新至 26.003.22210 或更新版本。Acrobat 2024 更新至 24.001.30529 或后续安全版本。",
+      "sources": [
+        {
+          "name": "Adobe 安全公告",
+          "url": "https://www.adobe.com/trust/security/products/acrobat/apsb26-204"
+        }
+      ],
+      "score": 8.6,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CHROME-STABLE-2026-12-08",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Chrome",
+        "Chromium",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android"
+      ],
+      "level": "critical",
+      "badge": "Chrome",
+      "aliases": [
+        "CVE-2026-147933",
+        "CVE-2026-148045",
+        "CVE-2026-147989",
+        "CVE-2026-147913",
+        "CVE-2026-147937",
+        "CVE-2026-147970"
+      ],
+      "title": "Chrome 159 稳定版修复多项严重漏洞",
+      "summary": "Google 推送 Chrome 159 安全更新，公告列有多项严重漏洞，涉及桌面版和相应的 Android 版。",
+      "impact": "影响 Windows、macOS、Linux 和 Android 上的受影响 Chrome 稳定版。Android 系统安全补丁单独发布。",
+      "fix": "在电脑的 Chrome「关于 Chrome」中检查更新并重启。Windows 与 macOS 更新到 159.0.8154.58/.59，Linux 和 Android 更新到 159.0.8154.58 或后续对应稳定版。",
+      "sources": [
+        {
+          "name": "Chrome 桌面安全更新",
+          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+        },
+        {
+          "name": "Chrome Android 更新",
+          "url": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01806572868.html"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-120166",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "runtime",
+      "kind": "vulnerability",
+      "products": [
+        "SAP Cloud SDK",
+        "Node.js",
+        "JavaScript",
+        "OpenAPI Generator"
+      ],
+      "level": "critical",
+      "badge": "SAP",
+      "aliases": [],
+      "title": "SAP Cloud SDK JavaScript 生成器严重漏洞",
+      "summary": "SAP 披露 Cloud SDK for JavaScript 的 OpenAPI 生成器存在严重代码注入漏洞，评分 9.6。",
+      "impact": "影响生成器 1.41.0 起至 4.9.2 之前版本。",
+      "fix": "将生成器升级到 4.9.2 或更新版本，核查依赖锁定文件和构建所用版本。",
+      "sources": [
+        {
+          "name": "SAP 12 月补丁日公告",
+          "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html"
+        },
+        {
+          "name": "项目安全公告",
+          "url": "https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx"
+        }
+      ],
+      "score": 9.6,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-120172",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "SAP HANA"
+      ],
+      "level": "critical",
+      "badge": "SAP",
+      "aliases": [],
+      "title": "SAP HANA 网络协议组件严重漏洞",
+      "summary": "SAP 在 12 月补丁日发布 HANA 安全修复，厂商评分为 9.1。",
+      "impact": "涉及 SAP Security Note 3804938 列出的 HANA HDB 2.00 构建。",
+      "fix": "按 SAP Security Note 3804938 核对受影响构建并安装对应安全修复。",
+      "sources": [
+        {
+          "name": "SAP 12 月补丁日公告",
+          "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html"
+        },
+        {
+          "name": "SAP 修复说明",
+          "url": "https://me.sap.com/notes/3804938"
+        }
+      ],
+      "score": 9.1,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-126124",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Ivanti Neurons for ITSM",
+        "Ivanti ITSM"
+      ],
+      "level": "critical",
+      "badge": "Ivanti",
+      "aliases": [
+        "CVE-2026-126125",
+        "CVE-2026-126126",
+        "CVE-2026-126127"
+      ],
+      "title": "Ivanti Neurons for ITSM 发布严重漏洞修复",
+      "summary": "Ivanti 通报 ITSM 存在最高 10.0 分的严重漏洞，并提供自建部署安全补丁。",
+      "impact": "涉及采用受影响构建的 2025.3、2025.4、2026.1 和 2026.2 自建分支。厂商通报云服务已更新。",
+      "fix": "自建用户按所用分支安装 Ivanti 对应安全补丁。使用托管服务时核对厂商的更新通知。",
+      "sources": [
+        {
+          "name": "Ivanti 安全公告",
+          "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-126124"
+        }
+      ],
+      "score": 10,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-141275",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Ivanti Virtual Traffic Manager",
+        "Ivanti vTM"
+      ],
+      "level": "critical",
+      "badge": "Ivanti",
+      "aliases": [
+        "CVE-2026-142393"
+      ],
+      "title": "Ivanti Virtual Traffic Manager 严重认证漏洞",
+      "summary": "Ivanti 修复虚拟流量管理器的严重认证漏洞，评分 9.8。官方公告还列出同批的另一项风险。",
+      "impact": "影响尚未安装本次修复的 Virtual Traffic Manager，管理界面开放的部署应优先检查。",
+      "fix": "升级至 Ivanti 发布的 22.9R7 或对应的更新修复版，复核管理接口的访问控制。",
+      "sources": [
+        {
+          "name": "Ivanti 安全公告",
+          "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393"
+        },
+        {
+          "name": "加拿大网络安全中心通报",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/ivanti-security-advisory-av26-1242"
+        }
+      ],
+      "score": 9.8,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "MOZILLA-2026-12-08",
+      "date": "2026-12-08",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Firefox",
+        "Firefox ESR",
+        "Thunderbird"
+      ],
+      "level": "high",
+      "badge": "Mozilla",
+      "aliases": [
+        "CVE-2026-147061",
+        "CVE-2026-147062",
+        "CVE-2026-147025",
+        "CVE-2026-147063",
+        "CVE-2026-147026",
+        "CVE-2026-147064",
+        "CVE-2026-147065",
+        "CVE-2026-147027",
+        "CVE-2026-147028",
+        "CVE-2026-147029",
+        "CVE-2026-147030",
+        "CVE-2026-147066",
+        "CVE-2026-147031",
+        "CVE-2026-147032",
+        "CVE-2026-147067",
+        "CVE-2026-147033",
+        "CVE-2026-147034",
+        "CVE-2026-147035",
+        "CVE-2026-147068",
+        "CVE-2026-147036",
+        "CVE-2026-147037",
+        "CVE-2026-147069",
+        "CVE-2026-147038",
+        "CVE-2026-147039",
+        "CVE-2026-147040",
+        "CVE-2026-147041",
+        "CVE-2026-147042",
+        "CVE-2026-147043",
+        "CVE-2026-147044",
+        "CVE-2026-147070",
+        "CVE-2026-147071",
+        "CVE-2026-147045",
+        "CVE-2026-147072",
+        "CVE-2026-147073",
+        "CVE-2026-147046",
+        "CVE-2026-147047",
+        "CVE-2026-147074",
+        "CVE-2026-147048",
+        "CVE-2026-147049",
+        "CVE-2026-147075",
+        "CVE-2026-147076",
+        "CVE-2026-147050",
+        "CVE-2026-147051",
+        "CVE-2026-147052",
+        "CVE-2026-147077",
+        "CVE-2026-147053",
+        "CVE-2026-147054",
+        "CVE-2026-147078",
+        "CVE-2026-147055",
+        "CVE-2026-147079",
+        "CVE-2026-147080",
+        "CVE-2026-147056",
+        "CVE-2026-147057",
+        "CVE-2026-147058",
+        "CVE-2026-147081",
+        "CVE-2026-147082",
+        "CVE-2026-147083",
+        "CVE-2026-147084",
+        "CVE-2026-147059",
+        "CVE-2026-147085",
+        "CVE-2026-147086",
+        "CVE-2026-147139",
+        "CVE-2026-147140",
+        "CVE-2026-147141"
+      ],
+      "title": "Firefox 和 Thunderbird 发布一批高危漏洞修复",
+      "summary": "Mozilla 同批更新修复多项高危问题。这里合并展示涉及 Firefox、Firefox ESR 和 Thunderbird 的公告。",
+      "impact": "涉及未安装本批安全更新的 Firefox、Firefox ESR 和 Thunderbird。各漏洞影响的产品和分支以对应公告为准。",
+      "fix": "升级到 Firefox 162、Firefox ESR 153.9 或对应维护分支的最新修复版。Thunderbird 升级到 162 或维护分支 153.9 及以上。",
+      "sources": [
+        {
+          "name": "Firefox 162 安全公告",
+          "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/"
+        },
+        {
+          "name": "Firefox ESR 153.9 安全公告",
+          "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/"
+        },
+        {
+          "name": "Thunderbird 162 安全公告",
+          "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-140/"
+        },
+        {
+          "name": "Mozilla 安全公告索引",
+          "url": "https://www.mozilla.org/en-US/security/advisories/"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-145693",
+      "date": "2026-12-07",
+      "publishedAt": "2026-12-06T16:00:00.000Z",
+      "kev": "2026-12-07",
+      "category": "server",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Exchange Server",
+        "Outlook on the web"
+      ],
+      "level": "critical",
+      "badge": "Exchange",
+      "aliases": [],
+      "title": "微软 Exchange Server 严重漏洞已遭利用",
+      "summary": "微软确认自建 Exchange Server 的 Outlook 网页端存在严重漏洞，已被实际利用。CISA 于 12 月 7 日列入已知遭利用目录。",
+      "impact": "影响自建 Exchange Server Subscription Edition 的 Outlook 网页端。微软说明 Exchange Online 不受这项漏洞影响。",
+      "fix": "按微软指引启用并核验紧急缓解措施。12 月例行安全更新未包含本漏洞的永久修复，部署后仍需保留已生效的缓解措施。",
+      "sources": [
+        {
+          "name": "微软安全更新指南",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+        },
+        {
+          "name": "微软 Exchange 缓解公告",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "name": "微软 12 月 Exchange 更新",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 9.3,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "ANDROID-2026-12",
+      "date": "2026-12-07",
+      "kev": null,
+      "category": "mobile",
+      "kind": "vulnerability",
+      "products": [
+        "Android",
+        "AOSP"
+      ],
+      "level": "critical",
+      "badge": "Android",
+      "aliases": [
+        "CVE-2026-55268",
+        "CVE-2026-58820",
+        "CVE-2026-59062",
+        "CVE-2026-58860",
+        "CVE-2026-59054",
+        "CVE-2026-59034",
+        "CVE-2026-59056",
+        "CVE-2026-59050",
+        "CVE-2026-59063",
+        "CVE-2026-59055",
+        "CVE-2026-104156",
+        "CVE-2026-59061",
+        "CVE-2026-55260",
+        "CVE-2026-55281",
+        "CVE-2026-55284",
+        "CVE-2026-58872",
+        "CVE-2026-59049",
+        "CVE-2026-59051"
+      ],
+      "title": "Android 12 月安全补丁修复系统严重漏洞",
+      "summary": "Android 官方公告列出多项严重漏洞，涉及框架与系统组件。手机品牌和机型的推送时间可能不同。",
+      "impact": "涉及公告列明的 Android 15、16、17 等分支及相关组件，具体受影响范围因设备而异。",
+      "fix": "在设备系统更新中安装厂商提供的 2026-12-05 或更新的安全补丁，并核对关于手机页显示的补丁级别。",
+      "sources": [
+        {
+          "name": "Android 官方安全公告",
+          "url": "https://source.android.com/docs/security/bulletin/2026/2026-12-01"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
+    {
+      "id": "CVE-2026-125690",
+      "date": "2026-12-07",
+      "kev": null,
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "TeamViewer",
+        "TeamViewer Host",
+        "TeamViewer QuickSupport"
+      ],
+      "level": "critical",
+      "badge": "TeamViewer",
+      "aliases": [],
+      "title": "TeamViewer 客户端严重漏洞获修复",
+      "summary": "TeamViewer 发布客户端严重漏洞公告，厂商 CVSS 3.1 评分为 10.0。",
+      "impact": "影响未安装修复更新的 TeamViewer Full Client、Host、QuickSupport、Portable 等产品。不同平台和变体受影响版本以公告为准。",
+      "fix": "主流客户端升级至至少 15.84.7。手机及其他分支应从官方渠道安装适用的修复版本，并对照厂商分平台版本表。",
+      "sources": [
+        {
+          "name": "TeamViewer 安全公告",
+          "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+        },
+        {
+          "name": "荷兰 NCSC 通报",
+          "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0535.html"
+        }
+      ],
+      "score": 10,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "HCSEC-2026-64",
+      "date": "2026-12-07",
+      "kev": null,
+      "category": "incident",
+      "kind": "incident",
+      "products": [
+        "HashiCorp",
+        "Terraform",
+        "Vault"
+      ],
+      "level": "high",
+      "badge": "HashiCorp",
+      "aliases": [],
+      "title": "HashiCorp 通报软件构建系统安全事件",
+      "summary": "HashiCorp 公告确认持续集成系统出现未授权活动。12 月 8 日公告更新称，已核验范围内未发现未授权的成功签名活动，且 Vault 已核验的发布文件无完整性异常。",
+      "impact": "涉及 HashiCorp 软件发布、构建和验证流程的调查。厂商仍在确认整体范围。",
+      "fix": "按厂商当前通知暂停自动升级，固定 Terraform 及相关提供程序版本。通过官方渠道核验待部署软件的签名、校验值与后续公告。",
+      "sources": [
+        {
+          "name": "HashiCorp 官方事件公告",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+        }
+      ],
+      "score": null,
+      "metric": null
+    },
     {
       "id": "KUBIO-2026-12-06",
       "date": "2026-12-06",
@@ -198,6 +849,36 @@ module.exports = {
       ],
       "score": 9.3,
       "metric": "CVSS 4.0"
+    },
+    {
+      "id": "CVE-2026-136858",
+      "date": "2026-12-02",
+      "kev": null,
+      "category": "runtime",
+      "kind": "vulnerability",
+      "products": [
+        "JetBrains TeamCity",
+        "TeamCity On-Premises"
+      ],
+      "level": "critical",
+      "badge": "TeamCity",
+      "aliases": [],
+      "title": "JetBrains TeamCity 自建版严重漏洞",
+      "summary": "JetBrains 发布 TeamCity 自建版认证相关严重漏洞修复，CVSS 3.1 评分 9.1。",
+      "impact": "影响未使用修复版本的 TeamCity On-Premises。具体适用版本与补丁状态可在厂商公告核对。",
+      "fix": "按当前分支升级到 2026.1.7、2026.2.3、2026.3 或后续修复版本，确认厂商自动补丁已正确安装。",
+      "sources": [
+        {
+          "name": "JetBrains TeamCity 公告",
+          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+        },
+        {
+          "name": "CVE 官方记录",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-136858"
+        }
+      ],
+      "score": 9.1,
+      "metric": "CVSS 3.1"
     },
     {
       "id": "MISA-2026-0015",
@@ -1695,6 +2376,38 @@ module.exports = {
         }
       ],
       "score": 7.5,
+      "metric": "CVSS 3.1"
+    },
+    {
+      "id": "CVE-2026-124194",
+      "date": "2026-11-11",
+      "publishedAt": "2026-11-10T16:00:00.000Z",
+      "kev": "2026-11-10",
+      "category": "system",
+      "kind": "vulnerability",
+      "products": [
+        "Microsoft Outlook",
+        "Microsoft 365 Apps",
+        "Microsoft Office"
+      ],
+      "level": "notice",
+      "badge": "Outlook",
+      "aliases": [],
+      "title": "微软 Outlook 安全漏洞已遭利用",
+      "summary": "微软已为 Outlook 发布安全修复。CISA 将该漏洞纳入已知遭利用目录，使用相关办公套件的用户需优先检查。",
+      "impact": "影响微软公告列明的 Microsoft 365 Apps 企业版、Office LTSC 2021 和 2024 中的受影响 Outlook 构建。",
+      "fix": "通过对应 Office 更新通道安装微软 11 月安全补丁或后续受支持的更新，核对版本已达到厂商修复要求。",
+      "sources": [
+        {
+          "name": "微软 Outlook 安全公告",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124194"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "score": 6.5,
       "metric": "CVSS 3.1"
     },
     {

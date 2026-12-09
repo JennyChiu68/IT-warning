@@ -20,6 +20,8 @@ const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', j
 const project = new URL('../',import.meta.url);
 const staticRoutes = new Map([
   ['/','web/index.html'], ['/app.js','web/app.js'], ['/styles.css','web/styles.css'],
+  ['/designer.css','web/designer.css'], ['/designer-assets.js','web/designer-assets.js'],
+  ['/designer-catalog.js','web/designer-catalog.js'], ['/reader.js','web/reader.js'],
   ['/shared/catalog.js','miniprogram/shared/catalog.js'], ['/shared/snapshot.json','miniprogram/shared/snapshot.json'],
   ['/push-worker.js','web/push-worker.js']
 ]);
@@ -74,7 +76,10 @@ function staticFile(response,path,head) {
 const server = createServer(async (request,response) => {
   response.setHeader('X-Content-Type-Options','nosniff');
   response.setHeader('Referrer-Policy','no-referrer');
-  response.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
+  response.setHeader('Content-Security-Policy',[
+    "default-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
+    "font-src 'self' data:", "object-src 'none'", "base-uri 'none'", "frame-ancestors 'none'"
+  ].join('; '));
   const url = URL.parse(request.url || '/','http://local');
   if (!url) return json(response,400,{ message:'请求地址无效。' });
   const pathname = url.pathname;

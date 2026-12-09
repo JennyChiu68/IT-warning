@@ -1,16 +1,13 @@
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { alertsRss, publicUrl } from '../server/rss.mjs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const snapshot = read('miniprogram/shared/snapshot.json').replaceAll('<', '\\u003c');
-const assets = new URL('../miniprogram/assets/',import.meta.url);
-const icons = Object.fromEntries(readdirSync(assets).filter(name => name.endsWith('.png')).map(name =>
-  [name.slice(0,-4),'data:image/png;base64,' + readFileSync(new URL(name,assets)).toString('base64')]));
+const scripts = ['designer-assets.js', 'designer-catalog.js', 'reader.js', 'app.js'];
 const html = read('web/index.html')
-  .replace('/assets/pulse-active.png',icons['pulse-active'])
-  .replace('<link rel="stylesheet" href="/styles.css">', '<style>' + read('web/styles.css') + '</style>')
+  .replace('<link rel="stylesheet" href="/designer.css">', '<style>' + read('web/designer.css') + '</style>')
   .replace(/  <script defer.*\n/g, '')
-  .replace('</body>', '<script>const IT_WARNING_SNAPSHOT=' + snapshot.trim() + ';\nconst IT_WARNING_ICONS=' + JSON.stringify(icons) + ';\n' +
-    read('miniprogram/shared/catalog.js') + '\n' + read('web/app.js') + '</script></body>');
+  .replace('</body>', '<script>const IT_WARNING_SNAPSHOT=' + snapshot.trim() + ';\n' +
+    scripts.map(name => read('web/' + name)).join('\n') + '</script></body>');
 writeFileSync(new URL('../preview.html', import.meta.url), html);
 writeFileSync(new URL('../miniprogram/shared/snapshot.js', import.meta.url), 'module.exports = ' + snapshot.trim() + ';\n');
 
